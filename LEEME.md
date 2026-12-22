@@ -63,5 +63,5 @@ Al publicarla:
 - Rellena en el panel los **Datos legales** (titular, NIF y domicilio). La ley lo exige en una tienda online.
 - En `privacidad.html`, escribe el nombre de tu hosting y de tu proveedor de correo, donde está resaltado en amarillo.
 - Cambia el teléfono, el email y la dirección de ejemplo en **Ajustes**.
-- Sube fotos reales de los productos.
+- Sube fotos reales de los productos: van en la carpeta img/ con el nombre de PROMPTS-FOTOS.md, o desde el panel.
 - Activa los **Avisos por email** y pulsa «Enviarme un email de prueba».

@@ -416,7 +416,7 @@ function archivo(req, res, url) {
 }
 function no(res) {
   res.writeHead(404, Object.assign({ 'Content-Type': 'text/html; charset=utf-8' }, CABECERAS));
-  res.end('<!DOCTYPE html><meta charset="utf-8"><title>No encontrado</title><link rel="stylesheet" href="/css/fuentes.css"><link rel="stylesheet" href="/css/estilo.css"><div class="portada" style="min-height:100vh;display:grid;place-items:center;text-align:center"><div><h1>¡Uy! Esta página se ha comido</h1><p style="margin:auto">No encontramos lo que buscas.</p><p><a class="btn rojo" href="/">Volver al inicio</a></p></div></div>');
+  res.end('<!DOCTYPE html><meta charset="utf-8"><title>No encontrado</title><link rel="stylesheet" href="/css/fuentes.css"><link rel="stylesheet" href="/css/estilo.css"><div class="no-encontrada"><div><h1>Esta página no existe</h1><p>No encontramos lo que buscas.</p><p><a class="btn" href="/">Volver al inicio</a></p></div></div>');
 }
 
 /* ---------- Servidor ---------- */

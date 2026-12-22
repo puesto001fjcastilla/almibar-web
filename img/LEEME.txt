@@ -1,0 +1,3 @@
+Aquí van las fotos de la web, en .jpg y con el nombre exacto que indica PROMPTS-FOTOS.md
+(por ejemplo tarta-queso.jpg, portada.jpg, bodas.jpg, nosotros.jpg).
+Si falta una, la web muestra un hueco con el nombre del producto.

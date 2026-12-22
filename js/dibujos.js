@@ -1,8 +1,8 @@
 /* Almíbar · dibujos en SVG con estilo pegatina (contorno negro grueso y colores planos).
    dibujo({t, a, b, c}) devuelve el SVG de un producto. tartaMedida(opciones) dibuja la tarta del configurador. */
 (function () {
-  const K = '#1c2a24';
-  const S = `stroke="${K}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
+  const K = '#3a322c';
+  const S = `stroke="${K}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"`;
   const sombra = (w, x = 100, y = 182) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="9" fill="${K}" opacity=".18"/>`;
   const chispas = (cols) => {
     const pts = [[52, 96], [78, 84], [104, 100], [130, 86], [150, 98], [66, 108], [120, 110], [92, 90]];
@@ -29,9 +29,9 @@
       <path d="M100 58l13 27 29 4-21 20 5 29-26-14-26 14 5-29-21-20 29-4z" fill="${b}" ${S}/>
       <circle cx="62" cy="132" r="6" fill="${c}"/><circle cx="142" cy="134" r="6" fill="${c}"/><circle cx="70" cy="72" r="5" fill="${c}"/><circle cx="138" cy="70" r="5" fill="${c}"/>`,
     macaron: ({ a, b, c }) => `${sombra(64)}
-      <g transform="translate(0 30)"><rect x="40" y="108" width="120" height="34" rx="17" fill="${c}" ${S}/><path d="M44 125h112" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
-      <g transform="translate(-6 -28)"><rect x="40" y="108" width="120" height="34" rx="17" fill="${b}" ${S}/><path d="M44 125h112" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
-      <g transform="translate(6 -84)"><rect x="40" y="108" width="120" height="34" rx="17" fill="${a}" ${S}/><path d="M44 125h112" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>`,
+      <g transform="translate(0 30)"><rect x="40" y="108" width="120" height="34" rx="17" fill="${c}" ${S}/><path d="M44 125h112" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>
+      <g transform="translate(-6 -28)"><rect x="40" y="108" width="120" height="34" rx="17" fill="${b}" ${S}/><path d="M44 125h112" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>
+      <g transform="translate(6 -84)"><rect x="40" y="108" width="120" height="34" rx="17" fill="${a}" ${S}/><path d="M44 125h112" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>`,
     bolsa: ({ a, b, c }) => `${sombra(56)}
       <path d="M56 50h88l10 122H46z" fill="${a}" ${S}/>
       <path d="M56 50l8-16h72l8 16" fill="${a}" ${S}/>
@@ -41,7 +41,7 @@
     tableta: ({ a, b, c }) => `${sombra(62)}
       <g transform="rotate(-8 100 110)">
       <rect x="44" y="40" width="112" height="134" rx="10" fill="${a}" ${S}/>
-      <path d="M44 84h112M44 128h112M81 40v134M119 40v134" stroke="#2a150c" stroke-width="3.5"/>
+      <path d="M44 84h112M44 128h112M81 40v134M119 40v134" stroke="#2a150c" stroke-width="1.8"/>
       <path d="M40 104h120v74H40z" fill="${b}" ${S}/>
       <path d="M58 140h84" stroke="${c}" stroke-width="9" stroke-linecap="round"/></g>`,
     bote: ({ a, b, c }) => `${sombra(50)}
@@ -54,7 +54,7 @@
       <path d="M30 98v40c0 13 31 24 70 24s70-11 70-24V98" fill="${a}" ${S}/>
       <ellipse cx="100" cy="98" rx="70" ry="24" fill="#eef0f4" ${S}/>
       <rect x="158" y="106" width="22" height="16" rx="4" fill="${b}" ${S}/>
-      <path d="M50 132c16 8 84 8 100 0" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+      <path d="M50 132c16 8 84 8 100 0" stroke="${c}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
     manga: ({ a, b, c }) => `${sombra(58)}
       <g transform="rotate(30 100 100)">
       <path d="M62 34h76l-26 104H88z" fill="${a}" ${S}/>
@@ -90,7 +90,7 @@
       if (x.includes('goteo')) {
         let g = `M${x0} ${y + 4}`;
         for (let k = 0; k < w; k += 22) g += `h12v${10 + ((k * 7) % 14)}a5 5 0 0 0 10 0v-${10 + ((k * 7) % 14)}`;
-        s += `<path d="${g}V${y - 2}H${x0}z" fill="#5a3020" stroke="${K}" stroke-width="3"/>`;
+        s += `<path d="${g}V${y - 2}H${x0}z" fill="#5a3020" stroke="${K}" stroke-width="1.6"/>`;
       }
       if (x.includes('sprinkles')) {
         const cols = ['#7a2531', '#1f4d3a', '#b8913a', '#4d6f96', '#fff'];
@@ -101,9 +101,9 @@
       }
     }
     const topY = base - alto * pisos - 4 * (pisos - 1);
-    if (x.includes('velas')) s += `<rect x="150" y="${topY - 40}" width="20" height="40" rx="4" fill="#1f4d3a" ${S}/><path d="M160 ${topY - 44}c-8-10 0-18 0-22 6 8 8 14 0 22z" fill="#b8913a" stroke="${K}" stroke-width="3"/>`;
+    if (x.includes('velas')) s += `<rect x="150" y="${topY - 40}" width="20" height="40" rx="4" fill="#1f4d3a" ${S}/><path d="M160 ${topY - 44}c-8-10 0-18 0-22 6 8 8 14 0 22z" fill="#b8913a" stroke="${K}" stroke-width="1.6"/>`;
     if (x.includes('topper')) s += `<path d="M120 ${topY}v-46M200 ${topY}v-46" ${S}/><rect x="110" y="${topY - 74}" width="100" height="34" rx="6" fill="#fff" ${S}/><text x="160" y="${topY - 51}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="17" fill="${K}">${(o.texto || '¡Felicidades!').slice(0, 12).replace(/[<>&"]/g, '')}</text>`;
-    if (x.includes('figuras')) s += `<g transform="translate(${160 + (210 - (pisos - 1) * 56) / 2 - 56} ${topY - 34})"><circle cx="14" cy="14" r="14" fill="#7a2531" ${S}/><circle cx="9" cy="11" r="2.5" fill="${K}"/><circle cx="19" cy="11" r="2.5" fill="${K}"/><path d="M8 18c4 4 8 4 12 0" ${S} fill="none" stroke-width="3"/></g>`;
+    if (x.includes('figuras')) s += `<g transform="translate(${160 + (210 - (pisos - 1) * 56) / 2 - 56} ${topY - 34})"><circle cx="14" cy="14" r="14" fill="#7a2531" ${S}/><circle cx="9" cy="11" r="2.5" fill="${K}"/><circle cx="19" cy="11" r="2.5" fill="${K}"/><path d="M8 18c4 4 8 4 12 0" ${S} fill="none" stroke-width="1.6"/></g>`;
     return `<svg viewBox="0 0 320 200" role="img" aria-label="Vista previa de tu tarta">${s}</svg>`;
   };
 })();

@@ -61,11 +61,11 @@
     const act = pagina === 'producto' ? 'tienda' : pagina;
     $('#cab').className = 'cabecera';
     $('#cab').innerHTML = `<div class="envoltura">
-      <a class="logo" href="index.html"><i aria-hidden="true">A</i>Almíbar</a>
+      <a class="logo" href="index.html">Almíbar</a>
       <button class="btn peq blanco abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav class="menu" id="menu" aria-label="Principal">
         ${MENU.map(([h, n, id]) => `<a href="${h}"${act === id ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
-        <a class="btn peq rojo cesta-btn" href="cesta.html"${act === 'cesta' ? ' aria-current="page"' : ''}>Cesta <b hidden>0</b></a>
+        <a class="btn peq cesta-btn" href="cesta.html"${act === 'cesta' ? ' aria-current="page"' : ''}>Cesta <b hidden>0</b></a>
       </nav></div>`;
     const b = $('.abrir-menu');
     b.addEventListener('click', () => { const m = $('#menu'); m.classList.toggle('abierto'); b.setAttribute('aria-expanded', m.classList.contains('abierto')); });
@@ -76,30 +76,35 @@
     const c = D.ajustes.contacto;
     $('#pie').className = 'pie';
     $('#pie').innerHTML = `<div class="envoltura"><div class="cols">
-      <div><a class="logo" href="index.html"><i aria-hidden="true">A</i>Almíbar</a><p>Repostería hecha a mano en Granada. Tartas, dulces, ingredientes y fiestas.</p></div>
+      <div><a class="logo" href="index.html">Almíbar</a><p>Repostería de inspiración francesa e inglesa, hecha a mano en Granada.</p></div>
       <div><h3>Tienda</h3>${D.categorias.map((k) => `<a href="tienda.html#${esc(k.id)}">${esc(k.nombre)}</a>`).join('')}<a href="tarta.html">Tarta a medida</a></div>
       <div><h3>Almíbar</h3><a href="nosotros.html">Nosotros</a><a href="celebraciones.html">Celebraciones</a><a href="faq.html">Preguntas frecuentes</a><a href="contacto.html">Contacto</a></div>
       <div><h3>Visítanos</h3><p>${esc(c.direccion)}<br>${esc(c.horario)}<br>Tel. ${esc(c.telefono)}<br>${esc(c.email)}</p></div>
     </div><div class="bajo"><span>© ${new Date().getFullYear()} ${esc(c.negocio)}</span>
-      <span><a style="display:inline" href="aviso-legal.html">Aviso legal</a> · <a style="display:inline" href="privacidad.html">Privacidad</a> · <a style="display:inline" href="cookies.html">Cookies</a> · <a style="display:inline" href="condiciones.html">Condiciones</a> · <a style="display:inline" href="admin/">Acceso del obrador</a></span></div></div>`;
+      <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="condiciones.html">Condiciones</a> · <a href="admin/">Acceso del obrador</a></span></div></div>`;
   }
   const cinta = (t, cls = '') => {
     const trozos = String(t || '').split('·').map((s) => s.trim()).filter(Boolean);
     return `<div class="cinta ${cls}"><div>${trozos.map((s) => `<span>${esc(s)}</span>`).join('')}</div></div>`;
   };
-  const sello = () => `<svg class="sello" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="circ" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
-    <circle cx="70" cy="70" r="68" fill="#fff" stroke="#1c2a24" stroke-width="4"/><text><textPath href="#circ">hecho a mano · en Granada · con azúcar glas ·</textPath></text>
-    <circle cx="70" cy="70" r="22" fill="#7a2531" stroke="#1c2a24" stroke-width="4"/><path d="M60 72l7 7 14-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const color = (c) => 'fondo-' + (['amarillo', 'rojo', 'azul', 'menta'].includes(c) ? c : 'amarillo');
-  const catDe = (p) => D.categorias.find((k) => k.id === p.cat) || { nombre: '', color: 'amarillo' };
-  const foto = (p) => p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : window.dibujo(p.ilus, p.nombre);
+  /* Fotos: si la foto no existe todavía, se ve un hueco elegante con su nombre.
+     Las fotos por defecto van en la carpeta img/ (img/<código>.jpg); las que sube el panel tienen prioridad. */
+  const tono = (c) => 'tono-' + (['amarillo', 'rojo', 'azul', 'menta'].includes(c) ? c : 'menta');
+  const hueco = (src, alt, ph, cls = '') => `<div class="foto-hueco ${cls}" data-ph="${esc(ph)}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-hueco></div>`;
+  document.addEventListener('error', (e) => {
+    const im = e.target;
+    if (im.tagName === 'IMG' && im.hasAttribute('data-hueco')) { im.parentElement.classList.add('sin-foto'); im.remove(); }
+  }, true);
+  const catDe = (p) => D.categorias.find((k) => k.id === p.cat) || { nombre: '', color: 'menta' };
+  const srcDe = (p) => p.foto || `img/${p.id}.jpg`;
+  const foto = (p, cls = 'foto') => hueco(srcDe(p), p.nombre, p.nombre, `${cls} ${tono(catDe(p).color)}`);
   const activos = () => D.productos.filter((p) => p.activo !== false);
   const desde = (p) => (p.variantes.length > 1 ? '<small>desde </small>' : '') + eur(Math.min(...p.variantes.map((v) => v.p)));
   const tarjeta = (p) => `<a class="tarjeta" href="producto.html#${esc(p.id)}">
-      <div class="foto ${color(catDe(p).color)}">${p.destacado ? '<span class="pegatina amarilla marca">Favorito</span>' : ''}${foto(p)}</div>
+      ${p.destacado ? '<span class="pegatina marca">Favorito</span>' : ''}${foto(p)}
       <div class="info"><span class="ayuda">${esc(catDe(p).nombre)}</span><h3>${esc(p.nombre)}</h3><div class="precio">${desde(p)}</div></div></a>`;
-  const cabPagina = (titulo, texto, col, deco) => `<section class="cab-pagina ${col}"><div class="envoltura">
-      <h1>${titulo}</h1>${texto ? `<p>${texto}</p>` : ''}</div>${deco ? `<div class="deco" aria-hidden="true">${deco}</div>` : ''}</section>`;
+  const cabPagina = (titulo, texto, etiqueta) => `<section class="cab-pagina"><div class="envoltura">
+      ${etiqueta ? `<span class="pegatina">${etiqueta}</span>` : ''}<h1>${titulo}</h1>${texto ? `<p>${texto}</p>` : ''}</div></section>`;
   const privacidad = (id) => `<label class="casilla"><input type="checkbox" id="${id}" required> <span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que Almíbar use estos datos solo para responderme y preparar lo que pido.</span></label>
     <div class="oculto" aria-hidden="true"><label>No rellenar <input name="web" tabindex="-1" autocomplete="off"></label></div>`;
   const cerradoAviso = () => D.ajustes.pedidosAbiertos ? '' : `<div class="aviso">${esc(D.ajustes.avisoCerrado || 'Ahora mismo no aceptamos pedidos.')}</div>`;
@@ -108,39 +113,37 @@
   const paginas = {
     inicio() {
       const t = D.ajustes.textos, dest = activos().filter((p) => p.destacado).slice(0, 4);
-      const cup = D.productos.find((p) => p.ilus?.t === 'cupcake'), mac = D.productos.find((p) => p.ilus?.t === 'macaron');
+      const a = D.ajustes;
       main.innerHTML = `
       <section class="portada"><div class="envoltura">
-        <div><span class="pegatina">Obrador de repostería en Granada</span>
+        <div><span class="pegatina">Obrador de repostería · Granada</span>
           <h1>${esc(t.heroTitulo)}</h1><p>${esc(t.heroSub)}</p>
-          <div class="acciones"><a class="btn rojo" href="tienda.html">Ver la tienda</a><a class="btn blanco" href="tarta.html">Diseña tu tarta</a></div></div>
-        <div class="escena" aria-hidden="true"><div class="plato"></div>
-          <div class="principal" style="display:grid;place-items:center">${window.tartaMedida({ pisos: 2, cobertura: '#7a2531', bizcocho: '#ffe8a8', extras: ['goteo', 'sprinkles', 'velas'] })}</div>
-          <div class="peq p1">${window.dibujo(cup?.ilus)}</div><div class="peq p2">${window.dibujo(mac?.ilus)}</div></div>
+          <div class="acciones"><a class="btn" href="tienda.html">Ver la tienda</a><a class="btn blanco" href="tarta.html">Diseña tu tarta</a></div>
+          <div class="datos-portada"><div><b>Hecho a mano</b>cada día en el obrador</div><div><b>Por encargo</b>desde ${a.antelacion?.normal || 1} día antes</div><div><b>${a.envio?.activo ? 'Recogida o envío' : 'Recogida'}</b>en Granada</div></div></div>
+        ${hueco('img/portada.jpg', 'Tartas y dulces de Almíbar', 'Foto de portada', 'portada-foto')}
       </div></section>
       ${cinta(t.cinta)}
       <section class="seccion"><div class="envoltura">
-        <div class="cab-seccion"><h2>¿Qué te apetece hoy?</h2><p>Dulces para comer ya, tartas por encargo e ingredientes para que hornees en casa.</p></div>
+        <div class="cab-seccion"><div><span class="pegatina">La tienda</span><h2>¿Qué te apetece hoy?</h2></div><p>Dulces para hoy, tartas por encargo y lo que usamos en el obrador para que hornees en casa.</p></div>
         <div class="cats">${D.categorias.map((k) => {
           const p = activos().find((x) => x.cat === k.id);
-          return `<a class="cat ${color(k.color)}" href="tienda.html#${esc(k.id)}"><div><h3>${esc(k.nombre)}</h3><span>${esc(k.texto)}</span></div>${p ? window.dibujo(p.ilus) : ''}</a>`;
+          return `<a class="cat" href="tienda.html#${esc(k.id)}">${p ? foto(p) : hueco('', k.nombre, k.nombre, 'foto ' + tono(k.color))}<h3>${esc(k.nombre)}</h3><span>${esc(k.texto)}</span></a>`;
         }).join('')}</div></div></section>
       <section class="seccion amarillo"><div class="envoltura">
-        <div class="cab-seccion"><h2>Los que más vuelan</h2><a class="btn blanco" href="tienda.html">Toda la tienda</a></div>
+        <div class="cab-seccion"><div><span class="pegatina">Favoritos</span><h2>Los que más vuelan</h2></div><a class="enlace" href="tienda.html">Ver toda la tienda →</a></div>
         <div class="rejilla">${dest.map(tarjeta).join('')}</div></div></section>
       <section class="seccion azul"><div class="envoltura doble">
-        <div><span class="pegatina amarilla">Nuevo</span><h2>Tu tarta, como tú la imagines</h2>
+        <div><span class="pegatina">Tarta a medida</span><h2>Tu tarta, como tú la imagines</h2>
           <p>Elige tamaño, bizcocho, relleno y color, añade un topper con su nombre y mira cómo queda antes de pedirla. El precio lo ves al momento.</p>
-          <ul class="lista-check"><li>De 6 a 35 raciones, de uno a tres pisos</li><li>Con ${D.ajustes.antelacion?.tarta || 4} días de antelación</li><li>Recogida en el obrador o entrega en Granada</li></ul>
+          <ul class="lista-check"><li>De 6 a 35 raciones, de uno a tres pisos</li><li>Con ${a.antelacion?.tarta || 4} días de antelación</li><li>Recogida en el obrador o entrega en Granada</li></ul>
           <a class="btn" href="tarta.html">Diseñar mi tarta</a></div>
-        <div class="caja arco-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 3, cobertura: '#4d6f96', bizcocho: '#7a4428', extras: ['topper', 'sprinkles', 'figuras'], texto: '¡Feliz día!' })}</div>
+        <div class="lienzo-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 2, cobertura: '#f3ede2', bizcocho: '#e9cf9c', extras: ['topper'], texto: 'Lucía' })}</div>
       </div></section>
       <section class="seccion"><div class="envoltura">
-        <div class="cab-seccion"><h2>Fiestas enteras, no solo tartas</h2><a class="btn rojo" href="celebraciones.html">Ver celebraciones</a></div>
+        <div class="cab-seccion"><div><span class="pegatina">Celebraciones</span><h2>Fiestas enteras, no solo tartas</h2></div><a class="enlace" href="celebraciones.html">Ver todas las celebraciones →</a></div>
         <div class="rejilla ajusta">${D.servicios.filter((s) => s.activo !== false).slice(0, 3).map(tarjServicio).join('')}</div></div></section>
-      ${cinta('Pide hoy · Recoge en el obrador · O te lo llevamos · Sin prisas y con mantequilla de verdad', 'inclinada')}
       <section class="seccion"><div class="envoltura">
-        <div class="cab-seccion"><h2>Pedir es facilísimo</h2></div>
+        <div class="cab-seccion"><div><span class="pegatina">Cómo funciona</span><h2>Pedir es muy sencillo</h2></div></div>
         <div class="pasos">
           <div class="paso"><h3>Elige</h3><p>Llena la cesta en la tienda o diseña tu tarta a medida.</p></div>
           <div class="paso"><h3>Pon la fecha</h3><p>Dinos qué día lo quieres y si lo recoges o te lo llevamos.</p></div>
@@ -151,7 +154,7 @@
 
     tienda() {
       const cats = [['todo', 'Todo']].concat(D.categorias.map((k) => [k.id, k.nombre]));
-      main.innerHTML = cabPagina('La tienda', 'Dulces para hoy, tartas por encargo y todo lo que usamos en el obrador para que hornees en casa.', 'fondo-rojo', window.dibujo(D.productos[4]?.ilus)) +
+      main.innerHTML = cabPagina('La tienda', 'Dulces para hoy, tartas por encargo y todo lo que usamos en el obrador para que hornees en casa.', 'Almíbar · Granada') +
         `<section class="seccion"><div class="envoltura">${cerradoAviso()}
         <div class="chips" role="group" aria-label="Categorías">${cats.map(([id, n]) => `<button class="chip" data-cat="${esc(id)}" aria-pressed="false">${esc(n)}</button>`).join('')}
           <input class="buscar" id="buscar" type="search" placeholder="Buscar…" aria-label="Buscar en la tienda"></div>
@@ -172,20 +175,20 @@
     producto() {
       const pintar = () => {
         const p = activos().find((x) => x.id === location.hash.slice(1));
-        if (!p) { main.innerHTML = cabPagina('No encontramos ese producto', 'Puede que ya no esté a la venta. <a href="tienda.html">Vuelve a la tienda</a>.', 'fondo-amarillo'); return; }
+        if (!p) { main.innerHTML = cabPagina('No encontramos ese producto', 'Puede que ya no esté a la venta. <a href="tienda.html">Vuelve a la tienda</a>.'); return; }
         document.title = p.nombre + ' · Almíbar';
         const k = catDe(p), otros = activos().filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 4);
         let cant = 1;
         main.innerHTML = `<section class="seccion"><div class="envoltura">
-          <p><a href="tienda.html#${esc(k.id)}">← ${esc(k.nombre)}</a></p>
-          <div class="ficha"><div class="grande ${color(k.color)}">${foto(p)}</div>
-          <div><span class="pegatina ${p.destacado ? 'amarilla' : 'menta'}">${p.destacado ? 'Favorito de la casa' : esc(k.nombre)}</span>
-            <h1>${esc(p.nombre)}</h1><p style="font-size:19px">${esc(p.desc)}</p>
+          <a class="volver" href="tienda.html#${esc(k.id)}">← ${esc(k.nombre)}</a>
+          <div class="ficha">${foto(p, 'grande')}
+          <div><span class="pegatina">${p.destacado ? 'Favorito de la casa' : esc(k.nombre)}</span>
+            <h1>${esc(p.nombre)}</h1><p class="desc">${esc(p.desc)}</p>
             <div class="precio-grande" id="precio"></div>
             ${p.variantes.length > 1 ? `<fieldset class="opciones"><legend>Elige</legend>${p.variantes.map((v, i) => `<label class="opcion"><input type="radio" name="var" value="${i}"${i ? '' : ' checked'}><span>${esc(v.n)}<small>${eur(v.p)}</small></span></label>`).join('')}</fieldset>` : `<p class="etiqueta">${esc(p.variantes[0].n)}</p>`}
-            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0 24px">
+            <div class="compra">
               <div class="cantidad"><button type="button" id="menos" aria-label="Uno menos">−</button><output id="cant">1</output><button type="button" id="mas" aria-label="Uno más">+</button></div>
-              <button class="btn rojo" id="anadir"${D.ajustes.pedidosAbiertos ? '' : ' disabled'}>Añadir a la cesta</button></div>
+              <button class="btn" id="anadir"${D.ajustes.pedidosAbiertos ? '' : ' disabled'}>Añadir a la cesta</button></div>
             ${cerradoAviso()}
             <h3>Alérgenos</h3><div class="alergenos">${p.alergenos.length ? p.alergenos.map((a) => `<span>${esc(a)}</span>`).join('') : '<span>Sin alérgenos declarados</span>'}</div>
             <p class="ayuda">En el obrador trabajamos con gluten, huevo, lácteos y frutos de cáscara: puede haber trazas. Si tienes una alergia grave, cuéntanoslo en el pedido.</p>
@@ -211,7 +214,7 @@
         `<label class="opcion${x.color && nombre === 'cob' ? ' color-op' : ''}"><input type="${tipo}" name="${nombre}" value="${esc(x.id)}"${tipo === 'radio' && !i ? ' checked' : ''}>
         <span>${x.color && nombre === 'cob' ? `<i style="background:${esc(x.color)}"></i>` : ''}${esc(x.n)}${extra(x)}</span></label>`).join('')}</fieldset>`;
       const mas = (x) => x.p ? `<small>+${eur(x.p)}</small>` : '';
-      main.innerHTML = cabPagina('Diseña tu tarta', `Juega con las opciones y mira cómo queda. Necesitamos ${D.ajustes.antelacion?.tarta || 4} días para prepararla con calma.`, 'fondo-azul', window.tartaMedida({ pisos: 1, cobertura: '#b8913a', extras: ['velas'] })) +
+      main.innerHTML = cabPagina('Diseña tu tarta', `Juega con las opciones y mira cómo queda. Necesitamos ${D.ajustes.antelacion?.tarta || 4} días para prepararla con calma.`, 'Tarta a medida') +
         `<section class="seccion"><div class="envoltura">${cerradoAviso()}<div class="config">
         <form id="f" class="caja">
           ${grupo('1 · Tamaño', 'tam', t.tamanos, 'radio', (x) => `<small>${esc(x.raciones)} · ${eur(x.p)}</small>`)}
@@ -243,11 +246,10 @@
 
     celebraciones() {
       const ss = D.servicios.filter((s) => s.activo !== false);
-      main.innerHTML = cabPagina('Celebraciones', 'Cumpleaños, bodas, comuniones o la fiesta de la oficina: nos encargamos de lo dulce para que tú solo disfrutes.', 'fondo-menta', window.dibujo({ t: 'cupcake', a: '#b8913a', b: '#7a2531', c: '#1f4d3a' })) +
+      main.innerHTML = cabPagina('Celebraciones', 'Cumpleaños, bodas, comuniones o la fiesta de la oficina: nos encargamos de lo dulce para que tú solo disfrutes.', 'Para tus fiestas') +
         `<section class="seccion"><div class="envoltura"><div class="rejilla ajusta">${ss.map(tarjServicio).join('')}</div></div></section>
-        ${cinta('Mesas dulces · Tartas de pisos · Galletas con nombre · Talleres · Eventos de empresa')}
         <section class="seccion amarillo" id="presupuesto"><div class="envoltura doble">
-          <div><h2>Pide tu presupuesto</h2><p>Cuéntanos qué celebras y te respondemos en 24–48 horas con una propuesta y el precio cerrado. Pedir presupuesto no te compromete a nada.</p>
+          <div><span class="pegatina">Sin compromiso</span><h2>Pide tu presupuesto</h2><p>Cuéntanos qué celebras y te respondemos en 24–48 horas con una propuesta y el precio cerrado. Pedir presupuesto no te compromete a nada.</p>
             <ul class="lista-check"><li>Te preguntamos por alergias e intolerancias</li><li>Señal solo al confirmar</li><li>Montaje en Granada y alrededores</li></ul></div>
           <form class="caja" id="f" novalidate>
             <div class="campo"><label for="servicio">¿Qué celebras?</label><select id="servicio">${ss.map((s) => `<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('')}</select></div>
@@ -258,7 +260,7 @@
               <div class="campo"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required maxlength="120"></div></div>
             <div class="campo"><label for="mensaje">Cuéntanos tu idea</label><textarea id="mensaje" maxlength="2000" placeholder="Temática, colores, sabores, alergias…"></textarea></div>
             ${privacidad('acepto')}<div id="estado" aria-live="polite"></div>
-            <button class="btn rojo" type="submit">Enviar petición</button></form>
+            <button class="btn" type="submit">Enviar petición</button></form>
         </div></section>`;
       $$('[data-servicio]').forEach((b) => b.addEventListener('click', () => { $('#servicio').value = b.dataset.servicio; }));
       formulario('#f', '/api/presupuesto', () => ({
@@ -269,50 +271,49 @@
 
     nosotros() {
       const t = D.ajustes.textos, c = D.ajustes.contacto;
-      main.innerHTML = cabPagina('Nosotros', 'Un obrador pequeño en Granada con ganas de que cada tarta sea la protagonista de la fiesta.', 'fondo-amarillo', window.dibujo(D.productos[0]?.ilus)) +
-        `<section class="seccion"><div class="envoltura doble"><div><h2>Cómo empezó todo</h2><p style="font-size:19px">${esc(t.nosotros)}</p>
-          <a class="btn rojo" href="tienda.html">Ver lo que hacemos</a></div>
-          <div class="caja arco-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 2, cobertura: '#ffffff', bizcocho: '#7a2531', extras: ['goteo', 'velas'] })}</div></div></section>
-        <section class="seccion rojo"><div class="envoltura"><div class="cab-seccion"><h2>Lo que nunca cambia</h2></div><div class="pasos">
+      main.innerHTML = cabPagina('Nosotros', 'Un obrador pequeño en Granada con ganas de que cada tarta sea la protagonista de la fiesta.', 'El obrador') +
+        `<section class="seccion"><div class="envoltura doble"><div><span class="pegatina">Nuestra historia</span><h2>Cómo empezó todo</h2><p>${esc(t.nosotros)}</p>
+          <a class="btn" href="tienda.html">Ver lo que hacemos</a></div>
+          ${hueco('img/nosotros.jpg', 'El obrador de Almíbar', 'Foto del obrador', 'foto-alta')}</div></section>
+        <section class="seccion rojo"><div class="envoltura"><div class="cab-seccion"><div><span class="pegatina">Lo que nunca cambia</span><h2>Tres promesas</h2></div></div><div class="pasos">
           <div class="paso"><h3>Ingredientes de verdad</h3><p>Mantequilla, huevos camperos, fruta de temporada y chocolate de cobertura. Nada de mezclas en polvo.</p></div>
           <div class="paso"><h3>Por encargo</h3><p>Horneamos para tu fecha, no para el escaparate. Por eso te pedimos unos días.</p></div>
           <div class="paso"><h3>Hecho en Granada</h3><p>Compramos cerca siempre que podemos y lo hacemos todo en nuestro obrador.</p></div>
         </div></div></section>
-        <section class="seccion"><div class="envoltura doble"><div><h2>Ven a vernos</h2><p>${esc(c.direccion)}<br>${esc(c.horario)}</p><a class="btn" href="contacto.html">Cómo llegar y contacto</a></div>
-          <div>${cinta(t.cinta, 'inclinada')}</div></div></section>`;
+        <section class="seccion"><div class="envoltura"><span class="pegatina">Visítanos</span><h2>Ven a vernos</h2><p class="ayuda" style="font-size:16px">${esc(c.direccion)} · ${esc(c.horario)}</p><a class="btn blanco" href="contacto.html">Cómo llegar y contacto</a></div></section>`;
     },
 
     contacto() {
       const c = D.ajustes.contacto;
-      main.innerHTML = cabPagina('Hablemos', 'Para pedidos especiales, dudas de alergias o simplemente para saludar.', 'fondo-azul', window.dibujo({ t: 'galleta', a: '#f2c27b', b: '#7a2531', c: '#1f4d3a' })) +
+      main.innerHTML = cabPagina('Hablemos', 'Para pedidos especiales, dudas de alergias o simplemente para saludar.', 'Contacto') +
         `<section class="seccion"><div class="envoltura doble" style="align-items:start">
-          <div class="caja" style="border-top:6px solid var(--azul)">
+          <div class="datos-contacto">
             <h2>El obrador</h2>
             <p><b>Dirección</b><br>${esc(c.direccion)}</p><p><b>Horario</b><br>${esc(c.horario)}</p>
             <p><b>Teléfono</b><br><a href="tel:${esc(c.telefono.replace(/\s/g, ''))}">${esc(c.telefono)}</a></p>
             <p><b>Email</b><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap">${c.whatsapp ? `<a class="btn menta" href="https://wa.me/${esc(c.whatsapp)}">WhatsApp</a>` : ''}${c.instagram ? `<a class="btn blanco" href="${esc(c.instagram)}">Instagram</a>` : ''}</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">${c.whatsapp ? `<a class="btn" href="https://wa.me/${esc(c.whatsapp)}">WhatsApp</a>` : ''}${c.instagram ? `<a class="btn blanco" href="${esc(c.instagram)}">Instagram</a>` : ''}</div>
           </div>
           <form class="caja" id="f" novalidate><h2>Escríbenos</h2>
             <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required maxlength="80"></div>
             <div class="dos"><div class="campo"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required maxlength="120"></div>
               <div class="campo"><label for="telefono">Teléfono (opcional)</label><input id="telefono" type="tel" autocomplete="tel" maxlength="20"></div></div>
             <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" required maxlength="2000"></textarea></div>
-            ${privacidad('acepto')}<div id="estado" aria-live="polite"></div><button class="btn rojo" type="submit">Enviar mensaje</button></form>
+            ${privacidad('acepto')}<div id="estado" aria-live="polite"></div><button class="btn" type="submit">Enviar mensaje</button></form>
         </div></section>`;
       formulario('#f', '/api/mensaje', () => ({ nombre: $('#nombre').value, email: $('#email').value, telefono: $('#telefono').value, mensaje: $('#mensaje').value }),
         '¡Gracias! Te contestamos lo antes posible.');
     },
 
     cesta() {
-      main.innerHTML = cabPagina('Tu cesta', '', 'fondo-amarillo') + `<section class="seccion"><div class="envoltura" id="zona"></div></section>`;
+      main.innerHTML = cabPagina('Tu cesta', '') + `<section class="seccion"><div class="envoltura" id="zona"></div></section>`;
       pintarCesta();
     },
 
     faq() {
-      main.innerHTML = cabPagina('Preguntas frecuentes', 'Lo que más nos preguntáis. ¿No está la tuya? Escríbenos.', 'fondo-menta') +
+      main.innerHTML = cabPagina('Preguntas frecuentes', 'Lo que más nos preguntáis. ¿No está la tuya? Escríbenos.', 'Ayuda') +
         `<section class="seccion"><div class="envoltura" style="max-width:860px">${(D.ajustes.faq || []).map((f) => `<details class="pregunta"><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('')}
-        <p style="margin-top:28px"><a class="btn rojo" href="contacto.html">Tengo otra pregunta</a></p></div></section>`;
+        <p style="margin-top:28px"><a class="btn blanco" href="contacto.html">Tengo otra pregunta</a></p></div></section>`;
     },
 
     legal() {
@@ -324,11 +325,10 @@
   };
 
   function tarjServicio(s) {
-    return `<article class="tarjeta"><div class="cab-serv ${color(s.color)}">
-      <h3 style="font-size:30px;color:${['azul', 'rojo', 'menta'].includes(s.color) ? '#fff' : '#1c2a24'}">${esc(s.nombre)}</h3></div>
-      <div class="info"><div class="precio"><small>desde </small>${eur(s.desde)} <small>/ ${esc(s.unidad)}</small></div><p>${esc(s.texto)}</p>
-      <ul class="lista-check" style="font-size:15px">${(s.incluye || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-      <a class="btn peq" href="celebraciones.html#presupuesto" data-servicio="${esc(s.id)}" style="margin-top:auto;align-self:start">Pedir presupuesto</a></div></article>`;
+    return `<article class="tarjeta servicio">${hueco(s.foto || `img/${s.id}.jpg`, s.nombre, s.nombre, 'foto ' + tono(s.color))}
+      <div class="info"><h3>${esc(s.nombre)}</h3><div class="precio"><small>desde </small>${eur(s.desde)} <small>/ ${esc(s.unidad)}</small></div><p>${esc(s.texto)}</p>
+      <ul class="lista-check">${(s.incluye || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+      <a class="btn peq blanco" href="celebraciones.html#presupuesto" data-servicio="${esc(s.id)}" style="margin-top:auto;align-self:start">Pedir presupuesto</a></div></article>`;
   }
 
   /* Formularios sencillos (presupuesto y contacto) */
@@ -362,8 +362,8 @@
     }
     const lineas = leerCesta(), c = P.cesta(lineas, D, $('input[name=entrega]:checked')?.value || 'recogida');
     if (!c.lineas.length) {
-      z.innerHTML = `<div class="caja" style="max-width:640px;text-align:center"><div style="width:160px;margin:0 auto">${window.dibujo({ t: 'cupcake', a: '#b8913a', b: '#1f4d3a', c: '#7a2531' })}</div>
-        <h2>Tu cesta está vacía</h2><p>Todavía no hay nada aquí. ¡Eso tiene arreglo!</p><a class="btn rojo" href="tienda.html">Ir a la tienda</a> <a class="btn blanco" href="tarta.html">Diseñar una tarta</a></div>`;
+      z.innerHTML = `<div class="vacia"><h2>Tu cesta está vacía</h2><p class="ayuda" style="font-size:16px">Todavía no hay nada aquí. Eso tiene fácil arreglo.</p>
+        <div class="acciones"><a class="btn" href="tienda.html">Ir a la tienda</a><a class="btn blanco" href="tarta.html">Diseñar una tarta</a></div></div>`;
       if (lineas.length) guardarCesta([]);
       return;
     }
@@ -371,7 +371,7 @@
     const cerrados = (aj.diasSemanaCerrado || []).map((n) => P.DIAS[n].endsWith('s') ? P.DIAS[n] : P.DIAS[n] + 's').join(' y ');
     z.innerHTML = `${cerradoAviso()}<div class="etapas"><span class="activa">1 · Tu cesta</span><span class="activa">2 · Tus datos</span><span>3 · ¡Listo!</span></div>
       <div class="cesta"><div>
-        ${c.lineas.map((l, i) => `<div class="linea"><div class="mini ${l.k === 't' ? 'fondo-azul' : 'fondo-amarillo'}">${l.k === 't' ? window.tartaMedida(l.dibujo) : (l.foto ? `<img src="${esc(l.foto)}" alt="">` : window.dibujo(l.ilus))}</div>
+        ${c.lineas.map((l, i) => `<div class="linea">${l.k === 't' ? `<div class="mini foto-hueco tono-amarillo">${window.tartaMedida(l.dibujo)}</div>` : hueco(l.foto || `img/${l.id}.jpg`, '', l.nombre, 'mini tono-menta')}
           <div><h3>${esc(l.nombre)}</h3><div class="det">${esc(l.detalle)}</div>
             <div class="cantidad" style="margin-top:8px"><button type="button" data-menos="${i}" aria-label="Uno menos">−</button><output>${l.cant}</output><button type="button" data-mas="${i}" aria-label="Uno más">+</button></div></div>
           <div class="der"><b>${eur(l.total)}</b><button class="quitar" data-quitar="${i}">Quitar</button></div></div>`).join('')}
@@ -395,7 +395,7 @@
         <p class="ayuda">Pagas al recoger o al recibir el pedido, en efectivo o con tarjeta.</p>
         <label class="casilla"><input type="checkbox" id="cond" required> <span>Acepto las <a href="condiciones.html">condiciones de compra</a>.</span></label>
         ${privacidad('acepto')}<div id="estado" aria-live="polite"></div>
-        <button class="btn rojo" type="submit" style="width:100%"${aj.pedidosAbiertos ? '' : ' disabled'}>Hacer el pedido</button>
+        <button class="btn" type="submit" style="width:100%"${aj.pedidosAbiertos ? '' : ' disabled'}>Hacer el pedido</button>
       </form></div>`;
 
     const totales = () => {

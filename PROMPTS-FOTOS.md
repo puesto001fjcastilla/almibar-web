@@ -5,8 +5,10 @@ Están en inglés porque así salen mejor. Todos llevan **el mismo estilo** al f
 para que las fotos combinen entre sí y la web se vea de una sola marca.
 
 **Cómo guardarlas:** pon a cada foto el nombre que aparece entre corchetes, por ejemplo
-`tarta-queso.jpg`. Las de productos las subes tú desde el panel (Productos → editar →
-Foto). Las demás (portada, celebraciones y nosotros) mándamelas y las coloco yo.
+`tarta-queso.jpg`, y mételas todas en la carpeta **`img`** de la web. La web las coloca
+sola en su sitio: mientras falte una foto, se ve un hueco elegante con su nombre.
+Si prefieres, mándamelas aquí y las pongo yo. Las fotos de productos también se pueden
+cambiar más adelante desde el panel (Productos → editar → Foto).
 
 **Tamaño:** productos en formato **cuadrado (1:1)**; portada y celebraciones en
 **horizontal (3:2)**; nosotros en **vertical (4:5)**.
