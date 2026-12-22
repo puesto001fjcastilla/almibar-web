@@ -5,20 +5,20 @@
    para no tocar los datos: ahora son tonos suaves de fondo para las fotos
    (mantequilla, rosa empolvado, salvia y piedra). */
 :root {
-  color-scheme: light;
-  --papel: light-dark(#f8f5f0, #151210);
-  --carta: light-dark(#fffdfa, #1c1815);
-  --crema: light-dark(#efe9e0, #221d19);
-  --texto: light-dark(#221d19, #f1ebe3);
-  --suave: light-dark(#6f665e, #b3aaa1);
-  --borde: light-dark(#e2dace, #36302a);
-  --acento: light-dark(#94603c, #d6a27a);
+  color-scheme: only light;
+  --papel: #f8f5f0;
+  --carta: #fffdfa;
+  --crema: #efe9e0;
+  --texto: #221d19;
+  --suave: #6f665e;
+  --borde: #e2dace;
+  --acento: #94603c;
   --oscuro: #221d19;
   --sobre-oscuro: #f1ebe3;
-  --tono-amarillo: light-dark(#efe4cd, #2c261b);
-  --tono-rojo: light-dark(#eedfd7, #2e2220);
-  --tono-azul: light-dark(#dfe4d8, #1f2620);
-  --tono-menta: light-dark(#e5e1da, #26231f);
+  --tono-amarillo: #efe4cd;
+  --tono-rojo: #eedfd7;
+  --tono-azul: #dfe4d8;
+  --tono-menta: #e5e1da;
   --r: 4px;
   --titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
   --cuerpo: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -26,7 +26,7 @@
 }
 * { box-sizing: border-box; min-width: 0 }
 [hidden] { display: none !important }
-html { scroll-padding-top: 80px; overflow-x: clip; -webkit-text-size-adjust: 100% }
+html { color-scheme: only light !important; background: #f8f5f0; scroll-padding-top: 80px; overflow-x: clip; -webkit-text-size-adjust: 100% }
 body { margin: 0; background: var(--papel); color: var(--texto); font: 400 16px/1.65 var(--cuerpo); overflow-x: clip; -webkit-font-smoothing: antialiased }
 img, svg { max-width: 100%; display: block }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px }
