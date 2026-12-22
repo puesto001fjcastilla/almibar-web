@@ -8,7 +8,8 @@
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const P = window.Precios;
   const eur = P.euros;
-  const pagina = document.body.dataset.pagina;
+  let pagina = document.body.dataset.pagina;
+  let ctl = new AbortController(); // se renueva en cada cambio de apartado
   const main = $('#main');
   let D = null, DEMO = false;
 
@@ -69,7 +70,7 @@
       </nav></div>`;
     const b = $('.abrir-menu');
     b.addEventListener('click', () => { const m = $('#menu'); m.classList.toggle('abierto'); b.setAttribute('aria-expanded', m.classList.contains('abierto')); });
-    if (DEMO) $('#cab').insertAdjacentHTML('beforebegin', '<div class="demo">Vista previa: la tienda funciona, pero los pedidos y mensajes no se envían hasta que la web esté en su servidor.</div>');
+    if (DEMO && !$('.demo')) $('#cab').insertAdjacentHTML('beforebegin', '<div class="demo">Vista previa: la tienda funciona, pero los pedidos y mensajes no se envían hasta que la web esté en su servidor.</div>');
     contador();
   }
   function pie() {
@@ -168,7 +169,7 @@
       };
       $$('.chip').forEach((b) => b.addEventListener('click', () => { history.replaceState(null, '', b.dataset.cat === 'todo' ? location.pathname : '#' + b.dataset.cat); pintar(); }));
       $('#buscar').addEventListener('input', pintar);
-      addEventListener('hashchange', pintar);
+      addEventListener('hashchange', pintar, { signal: ctl.signal });
       pintar();
     },
 
@@ -204,7 +205,7 @@
         precio();
         scrollTo(0, 0);
       };
-      addEventListener('hashchange', pintar);
+      addEventListener('hashchange', pintar, { signal: ctl.signal });
       pintar();
     },
 
@@ -433,11 +434,61 @@
     });
   }
 
+  /* ---------- Cambiar de apartado sin recargar la página ----------
+     Al pulsar un enlace de la web se trae solo el contenido nuevo y se cambia en el sitio,
+     como una app. El historial del navegador (atrás y adelante) sigue funcionando. */
+  const guardadas = new Map();
+  let ruta = location.pathname;
+  async function traer(url) {
+    if (!guardadas.has(url)) {
+      const r = await fetch(url, { headers: { Accept: 'text/html' } });
+      if (!r.ok) throw new Error(r.status);
+      guardadas.set(url, await r.text());
+    }
+    return new DOMParser().parseFromString(guardadas.get(url), 'text/html');
+  }
+  async function ir(destino, empujar) {
+    const u = new URL(destino, location.href);
+    let doc;
+    main.classList.add('cambiando');
+    try { doc = await traer(u.pathname); } catch (e) { location.href = u.href; return; }
+    const nuevo = doc.body.dataset.pagina, m = doc.getElementById('main');
+    if (!nuevo || !m) { location.href = u.href; return; }
+    await new Promise((r) => setTimeout(r, 120));
+    if (empujar) history.pushState(null, '', u.href);
+    ctl.abort(); ctl = new AbortController();
+    pagina = nuevo; document.body.dataset.pagina = nuevo; ruta = u.pathname;
+    document.title = doc.title;
+    const d = doc.querySelector('meta[name=description]'), md = $('meta[name=description]');
+    if (d && md) md.content = d.content;
+    main.innerHTML = m.innerHTML;
+    $('#menu')?.classList.remove('abierto');
+    cabecera();
+    (paginas[pagina] || (() => { }))();
+    scrollTo(0, 0);
+    main.classList.remove('cambiando');
+    main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true });
+  }
+  function navegacion() {
+    history.replaceState({ almibar: true }, '');
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+      const u = new URL(a.getAttribute('href'), location.href);
+      if (u.origin !== location.origin || !/\.html$|\/$/.test(u.pathname) || /\/admin\//.test(u.pathname)) return;
+      if (u.pathname === location.pathname) { if (!u.hash) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } return; } // mismo apartado
+      e.preventDefault();
+      ir(u.href, true);
+    });
+    addEventListener('popstate', () => { if (location.pathname !== ruta) ir(location.href, false); });
+  }
+
   /* ---------- Arranque ---------- */
   (async () => {
     await cargar();
     cabecera(); pie();
     (paginas[pagina] || (() => { }))();
     addEventListener('storage', (e) => { if (e.key === CLAVE) { contador(); if (pagina === 'cesta') pintarCesta(); } });
+    navegacion();
   })();
 }

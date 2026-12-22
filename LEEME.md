@@ -25,6 +25,7 @@ Para parar la web, pulsa Ctrl + C en la terminal.
   - contactar al cliente por WhatsApp, por teléfono o por email;
   - imprimir un pedido;
   - descargar los pedidos en Excel.
+- La web cambia de apartado sin recargar (js/app.js trae solo el contenido nuevo); si algo falla, abre la página normal.
 - Productos: fotos, dibujos, precios, alérgenos, favoritos y si están a la venta o no.
 - Categorías, celebraciones y las opciones de la tarta a medida.
 - Ajustes:

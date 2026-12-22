@@ -5,7 +5,7 @@
    para no tocar los datos: ahora son tonos suaves de fondo para las fotos
    (mantequilla, rosa empolvado, salvia y piedra). */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --papel: light-dark(#f8f5f0, #151210);
   --carta: light-dark(#fffdfa, #1c1815);
   --crema: light-dark(#efe9e0, #221d19);
@@ -24,8 +24,6 @@
   --cuerpo: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ancho: 1280px;
 }
-:root[data-theme=light] { color-scheme: light }
-:root[data-theme=dark] { color-scheme: dark }
 * { box-sizing: border-box; min-width: 0 }
 [hidden] { display: none !important }
 html { scroll-padding-top: 80px; overflow-x: clip; -webkit-text-size-adjust: 100% }
@@ -341,3 +339,8 @@ p { text-wrap: pretty }
 .portada-foto img { object-position: 62% 50% }
 @media (max-width: 860px) { .portada-foto { aspect-ratio: 3 / 2 } }
 @media (max-width: 560px) { .buscar { width: 100%; margin-left: 0 } }
+
+/* Cambio de apartado sin recargar */
+#main { transition: opacity .18s ease }
+#main.cambiando { opacity: 0 }
+#main:focus { outline: none }
