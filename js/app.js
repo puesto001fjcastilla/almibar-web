@@ -85,12 +85,11 @@
   }
   const cinta = (t, cls = '') => {
     const trozos = String(t || '').split('·').map((s) => s.trim()).filter(Boolean);
-    const fila = trozos.map((s) => `<span>${esc(s)}</span>`).join('');
-    return `<div class="cinta ${cls}" aria-label="${esc(trozos.join(', '))}"><div aria-hidden="true">${fila}${fila}${fila}${fila}</div></div>`;
+    return `<div class="cinta ${cls}"><div>${trozos.map((s) => `<span>${esc(s)}</span>`).join('')}</div></div>`;
   };
   const sello = () => `<svg class="sello" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="circ" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
-    <circle cx="70" cy="70" r="68" fill="#fff" stroke="#17130f" stroke-width="4"/><text><textPath href="#circ">hecho a mano · en Granada · con azúcar glas ·</textPath></text>
-    <circle cx="70" cy="70" r="22" fill="#ff3b2f" stroke="#17130f" stroke-width="4"/><path d="M60 72l7 7 14-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    <circle cx="70" cy="70" r="68" fill="#fff" stroke="#1d2433" stroke-width="4"/><text><textPath href="#circ">hecho a mano · en Granada · con azúcar glas ·</textPath></text>
+    <circle cx="70" cy="70" r="22" fill="#b5432c" stroke="#1d2433" stroke-width="4"/><path d="M60 72l7 7 14-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const color = (c) => 'fondo-' + (['amarillo', 'rojo', 'azul', 'menta'].includes(c) ? c : 'amarillo');
   const catDe = (p) => D.categorias.find((k) => k.id === p.cat) || { nombre: '', color: 'amarillo' };
   const foto = (p) => p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : window.dibujo(p.ilus, p.nombre);
@@ -116,8 +115,8 @@
           <h1>${esc(t.heroTitulo)}</h1><p>${esc(t.heroSub)}</p>
           <div class="acciones"><a class="btn rojo" href="tienda.html">Ver la tienda</a><a class="btn blanco" href="tarta.html">Diseña tu tarta</a></div></div>
         <div class="escena" aria-hidden="true"><div class="plato"></div>
-          <div class="principal" style="display:grid;place-items:center">${window.tartaMedida({ pisos: 2, cobertura: '#ff3b2f', bizcocho: '#ffe8a8', extras: ['goteo', 'sprinkles', 'velas'] })}</div>
-          <div class="peq p1">${window.dibujo(cup?.ilus)}</div><div class="peq p2">${window.dibujo(mac?.ilus)}</div>${sello()}</div>
+          <div class="principal" style="display:grid;place-items:center">${window.tartaMedida({ pisos: 2, cobertura: '#b5432c', bizcocho: '#ffe8a8', extras: ['goteo', 'sprinkles', 'velas'] })}</div>
+          <div class="peq p1">${window.dibujo(cup?.ilus)}</div><div class="peq p2">${window.dibujo(mac?.ilus)}</div></div>
       </div></section>
       ${cinta(t.cinta)}
       <section class="seccion"><div class="envoltura">
@@ -134,7 +133,7 @@
           <p>Elige tamaño, bizcocho, relleno y color, añade un topper con su nombre y mira cómo queda antes de pedirla. El precio lo ves al momento.</p>
           <ul class="lista-check"><li>De 6 a 35 raciones, de uno a tres pisos</li><li>Con ${D.ajustes.antelacion?.tarta || 4} días de antelación</li><li>Recogida en el obrador o entrega en Granada</li></ul>
           <a class="btn" href="tarta.html">Diseñar mi tarta</a></div>
-        <div class="caja" style="background:var(--amarillo);border-color:#17130f" aria-hidden="true">${window.tartaMedida({ pisos: 3, cobertura: '#3ddc97', bizcocho: '#7a4428', extras: ['topper', 'sprinkles', 'figuras'], texto: '¡Feliz día!' })}</div>
+        <div class="caja arco-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 3, cobertura: '#2e7d57', bizcocho: '#7a4428', extras: ['topper', 'sprinkles', 'figuras'], texto: '¡Feliz día!' })}</div>
       </div></section>
       <section class="seccion"><div class="envoltura">
         <div class="cab-seccion"><h2>Fiestas enteras, no solo tartas</h2><a class="btn rojo" href="celebraciones.html">Ver celebraciones</a></div>
@@ -212,7 +211,7 @@
         `<label class="opcion${x.color && nombre === 'cob' ? ' color-op' : ''}"><input type="${tipo}" name="${nombre}" value="${esc(x.id)}"${tipo === 'radio' && !i ? ' checked' : ''}>
         <span>${x.color && nombre === 'cob' ? `<i style="background:${esc(x.color)}"></i>` : ''}${esc(x.n)}${extra(x)}</span></label>`).join('')}</fieldset>`;
       const mas = (x) => x.p ? `<small>+${eur(x.p)}</small>` : '';
-      main.innerHTML = cabPagina('Diseña tu tarta', `Juega con las opciones y mira cómo queda. Necesitamos ${D.ajustes.antelacion?.tarta || 4} días para prepararla con calma.`, 'fondo-azul', window.tartaMedida({ pisos: 1, cobertura: '#ffd23f', extras: ['velas'] })) +
+      main.innerHTML = cabPagina('Diseña tu tarta', `Juega con las opciones y mira cómo queda. Necesitamos ${D.ajustes.antelacion?.tarta || 4} días para prepararla con calma.`, 'fondo-azul', window.tartaMedida({ pisos: 1, cobertura: '#e0a72e', extras: ['velas'] })) +
         `<section class="seccion"><div class="envoltura">${cerradoAviso()}<div class="config">
         <form id="f" class="caja">
           ${grupo('1 · Tamaño', 'tam', t.tamanos, 'radio', (x) => `<small>${esc(x.raciones)} · ${eur(x.p)}</small>`)}
@@ -244,7 +243,7 @@
 
     celebraciones() {
       const ss = D.servicios.filter((s) => s.activo !== false);
-      main.innerHTML = cabPagina('Celebraciones', 'Cumpleaños, bodas, comuniones o la fiesta de la oficina: nos encargamos de lo dulce para que tú solo disfrutes.', 'fondo-menta', window.dibujo({ t: 'cupcake', a: '#ffd23f', b: '#ff3b2f', c: '#2b4bff' })) +
+      main.innerHTML = cabPagina('Celebraciones', 'Cumpleaños, bodas, comuniones o la fiesta de la oficina: nos encargamos de lo dulce para que tú solo disfrutes.', 'fondo-menta', window.dibujo({ t: 'cupcake', a: '#e0a72e', b: '#b5432c', c: '#1f3f8a' })) +
         `<section class="seccion"><div class="envoltura"><div class="rejilla ajusta">${ss.map(tarjServicio).join('')}</div></div></section>
         ${cinta('Mesas dulces · Tartas de pisos · Galletas con nombre · Talleres · Eventos de empresa')}
         <section class="seccion amarillo" id="presupuesto"><div class="envoltura doble">
@@ -273,7 +272,7 @@
       main.innerHTML = cabPagina('Nosotros', 'Un obrador pequeño en Granada con ganas de que cada tarta sea la protagonista de la fiesta.', 'fondo-amarillo', window.dibujo(D.productos[0]?.ilus)) +
         `<section class="seccion"><div class="envoltura doble"><div><h2>Cómo empezó todo</h2><p style="font-size:19px">${esc(t.nosotros)}</p>
           <a class="btn rojo" href="tienda.html">Ver lo que hacemos</a></div>
-          <div class="caja fondo-azul" style="border-color:#17130f" aria-hidden="true">${window.tartaMedida({ pisos: 2, cobertura: '#ffffff', bizcocho: '#ff3b2f', extras: ['goteo', 'velas'] })}</div></div></section>
+          <div class="caja arco-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 2, cobertura: '#ffffff', bizcocho: '#b5432c', extras: ['goteo', 'velas'] })}</div></div></section>
         <section class="seccion rojo"><div class="envoltura"><div class="cab-seccion"><h2>Lo que nunca cambia</h2></div><div class="pasos">
           <div class="paso"><h3>Ingredientes de verdad</h3><p>Mantequilla, huevos camperos, fruta de temporada y chocolate de cobertura. Nada de mezclas en polvo.</p></div>
           <div class="paso"><h3>Por encargo</h3><p>Horneamos para tu fecha, no para el escaparate. Por eso te pedimos unos días.</p></div>
@@ -285,9 +284,9 @@
 
     contacto() {
       const c = D.ajustes.contacto;
-      main.innerHTML = cabPagina('Hablemos', 'Para pedidos especiales, dudas de alergias o simplemente para saludar.', 'fondo-azul', window.dibujo({ t: 'galleta', a: '#f2c27b', b: '#ff3b2f', c: '#2b4bff' })) +
+      main.innerHTML = cabPagina('Hablemos', 'Para pedidos especiales, dudas de alergias o simplemente para saludar.', 'fondo-azul', window.dibujo({ t: 'galleta', a: '#f2c27b', b: '#b5432c', c: '#1f3f8a' })) +
         `<section class="seccion"><div class="envoltura doble" style="align-items:start">
-          <div class="caja fondo-amarillo" style="color:#17130f;border-color:#17130f">
+          <div class="caja" style="border-top:6px solid var(--azul)">
             <h2>El obrador</h2>
             <p><b>Dirección</b><br>${esc(c.direccion)}</p><p><b>Horario</b><br>${esc(c.horario)}</p>
             <p><b>Teléfono</b><br><a href="tel:${esc(c.telefono.replace(/\s/g, ''))}">${esc(c.telefono)}</a></p>
@@ -325,8 +324,8 @@
   };
 
   function tarjServicio(s) {
-    return `<article class="tarjeta"><div class="foto ${color(s.color)}" style="aspect-ratio:auto;padding:22px 20px;place-items:start">
-      <h3 style="font-size:30px;color:${['azul', 'rojo'].includes(s.color) ? '#fff' : '#17130f'}">${esc(s.nombre)}</h3></div>
+    return `<article class="tarjeta"><div class="cab-serv ${color(s.color)}">
+      <h3 style="font-size:30px;color:${['azul', 'rojo', 'menta'].includes(s.color) ? '#fff' : '#1d2433'}">${esc(s.nombre)}</h3></div>
       <div class="info"><div class="precio"><small>desde </small>${eur(s.desde)} <small>/ ${esc(s.unidad)}</small></div><p>${esc(s.texto)}</p>
       <ul class="lista-check" style="font-size:15px">${(s.incluye || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
       <a class="btn peq" href="celebraciones.html#presupuesto" data-servicio="${esc(s.id)}" style="margin-top:auto;align-self:start">Pedir presupuesto</a></div></article>`;
@@ -363,7 +362,7 @@
     }
     const lineas = leerCesta(), c = P.cesta(lineas, D, $('input[name=entrega]:checked')?.value || 'recogida');
     if (!c.lineas.length) {
-      z.innerHTML = `<div class="caja" style="max-width:640px;text-align:center"><div style="width:160px;margin:0 auto">${window.dibujo({ t: 'cupcake', a: '#ffd23f', b: '#2b4bff', c: '#ff3b2f' })}</div>
+      z.innerHTML = `<div class="caja" style="max-width:640px;text-align:center"><div style="width:160px;margin:0 auto">${window.dibujo({ t: 'cupcake', a: '#e0a72e', b: '#1f3f8a', c: '#b5432c' })}</div>
         <h2>Tu cesta está vacía</h2><p>Todavía no hay nada aquí. ¡Eso tiene arreglo!</p><a class="btn rojo" href="tienda.html">Ir a la tienda</a> <a class="btn blanco" href="tarta.html">Diseñar una tarta</a></div>`;
       if (lineas.length) guardarCesta([]);
       return;

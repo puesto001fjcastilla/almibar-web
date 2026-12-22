@@ -119,7 +119,7 @@
     });
     dibuja();
   }
-  const COLS = [['amarillo', 'Amarillo'], ['rojo', 'Rojo'], ['azul', 'Azul'], ['menta', 'Menta']];
+  const COLS = [['amarillo', 'Oro'], ['rojo', 'Rojo cochinilla'], ['azul', 'Azul'], ['menta', 'Verde']];
 
   /* ---------- Bandeja: pedidos, presupuestos y mensajes ---------- */
   const ESTADOS = { pedidos: ['nuevo', 'confirmado', 'preparando', 'listo', 'entregado', 'anulado'], presupuestos: ['nuevo', 'respondido', 'aceptado', 'descartado'], mensajes: ['nuevo', 'respondido', 'archivado'] };
