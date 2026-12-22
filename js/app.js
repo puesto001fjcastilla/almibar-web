@@ -80,7 +80,7 @@
       <div><h3>Tienda</h3>${D.categorias.map((k) => `<a href="tienda.html#${esc(k.id)}">${esc(k.nombre)}</a>`).join('')}<a href="tarta.html">Tarta a medida</a></div>
       <div><h3>Almíbar</h3><a href="nosotros.html">Nosotros</a><a href="celebraciones.html">Celebraciones</a><a href="faq.html">Preguntas frecuentes</a><a href="contacto.html">Contacto</a></div>
       <div><h3>Visítanos</h3><p>${esc(c.direccion)}<br>${esc(c.horario)}<br>Tel. ${esc(c.telefono)}<br>${esc(c.email)}</p></div>
-    </div><div class="bajo"><span>© ${new Date().getFullYear()} ${esc(c.negocio)}</span>
+    </div><div class="bajo"><span>© ${new Date().getFullYear()} ${esc(c.negocio)} · Fotos orientativas</span>
       <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="condiciones.html">Condiciones</a> · <a href="admin/">Acceso del obrador</a></span></div></div>`;
   }
   const cinta = (t, cls = '') => {
@@ -137,7 +137,7 @@
           <p>Elige tamaño, bizcocho, relleno y color, añade un topper con su nombre y mira cómo queda antes de pedirla. El precio lo ves al momento.</p>
           <ul class="lista-check"><li>De 6 a 35 raciones, de uno a tres pisos</li><li>Con ${a.antelacion?.tarta || 4} días de antelación</li><li>Recogida en el obrador o entrega en Granada</li></ul>
           <a class="btn" href="tarta.html">Diseñar mi tarta</a></div>
-        <div class="lienzo-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 2, cobertura: '#f3ede2', bizcocho: '#e9cf9c', extras: ['topper'], texto: 'Lucía' })}</div>
+        <div class="lienzo-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 3, cobertura: '#eedfd7', bizcocho: '#e9cf9c', extras: ['topper', 'goteo'], texto: 'Lucía' })}</div>
       </div></section>
       <section class="seccion"><div class="envoltura">
         <div class="cab-seccion"><div><span class="pegatina">Celebraciones</span><h2>Fiestas enteras, no solo tartas</h2></div><a class="enlace" href="celebraciones.html">Ver todas las celebraciones →</a></div>

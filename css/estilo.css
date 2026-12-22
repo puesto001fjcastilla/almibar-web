@@ -335,3 +335,9 @@ p { text-wrap: pretty }
 .datos-contacto br { display: none }
 /* Colores que usa el panel del obrador */
 :root { --tinta: #221d19; --amarillo: #e9d8b4; --rojo: #a4483a; --azul: #221d19; --menta: #7f9a84; --sombra: rgb(34 29 25 / .08) }
+/* Portada con foto horizontal */
+@media (min-width: 861px) { .portada .envoltura { grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr) } }
+.portada-foto { aspect-ratio: 5 / 4; max-height: none }
+.portada-foto img { object-position: 62% 50% }
+@media (max-width: 860px) { .portada-foto { aspect-ratio: 3 / 2 } }
+@media (max-width: 560px) { .buscar { width: 100%; margin-left: 0 } }
