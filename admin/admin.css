@@ -1,0 +1,66 @@
+/* Almíbar · panel. Mismo estilo pop que la web, pero más tranquilo para trabajar. */
+.entrar { min-height: 100vh; display: grid; place-items: center; background: var(--azul); padding: 16px }
+.entrar .caja { width: min(100%, 440px) }
+.entrar h1 { font-size: 40px }
+.panel { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh }
+.lateral { background: var(--tinta); color: #fbf6ea; padding: 20px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px }
+.lateral .logo { color: #fbf6ea; margin: 0 8px 18px; font-size: 28px }
+.lateral button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 8px 14px; border-radius: 12px; font-weight: 800; cursor: pointer }
+.lateral button:hover { background: #2e2820 }
+.lateral button[aria-current=page] { background: var(--amarillo); color: var(--tinta) }
+.lateral button:focus-visible { outline: 3px solid var(--amarillo) }
+.lateral b { background: var(--rojo); color: #fff; border-radius: 99px; padding: 1px 9px; font-size: 13px }
+.lateral .sep { height: 2px; background: #3b342b; margin: 10px 6px }
+.lateral a { color: #c9c0b0; padding: 8px 14px; font-size: 15px }
+.contenido { padding: clamp(16px, 3vw, 36px); max-width: 1200px; width: 100% }
+.contenido h1 { font-size: clamp(34px, 4vw, 48px) }
+.barra { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px }
+.barra .buscar { flex: 1 1 220px }
+@media (max-width: 860px) {
+  .panel { grid-template-columns: minmax(0, 1fr) }
+  .lateral { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 12px }
+  .lateral .logo { width: 100%; margin-bottom: 6px }
+  .lateral button { min-height: 40px; padding: 6px 12px; font-size: 15px }
+  .lateral .sep, .lateral a { display: none }
+}
+.item { background: var(--carta); border: 3px solid var(--borde); border-radius: 16px; margin-bottom: 14px; box-shadow: 4px 4px 0 var(--sombra) }
+.item > summary { list-style: none; cursor: pointer; padding: 14px 18px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: center }
+.item > summary::-webkit-details-marker { display: none }
+.item .num { font: 400 22px var(--titulo) }
+.item .quien { font-weight: 800 } .item .quien small { display: block; font-weight: 600; color: var(--suave) }
+.item .cuerpo { padding: 0 18px 18px; border-top: 3px dashed var(--borde); padding-top: 14px }
+.estado { border-radius: 99px; border: 2px solid var(--tinta); padding: 2px 12px; font-weight: 800; font-size: 14px; white-space: nowrap; color: var(--tinta) }
+.e-nuevo { background: var(--rojo); color: #fff } .e-confirmado, .e-respondido { background: var(--amarillo) } .e-preparando { background: #ffb36b }
+.e-listo, .e-aceptado { background: var(--menta) } .e-entregado, .e-archivado { background: #d9d4ca } .e-anulado, .e-descartado { background: #8a837a; color: #fff }
+.lineas-ped { margin: 0 0 14px; padding-left: 20px }
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px }
+@media (max-width: 700px) { .grid2 { grid-template-columns: minmax(0, 1fr) } }
+.tabla { width: 100%; border-collapse: collapse; background: var(--carta); border: 3px solid var(--borde); border-radius: 14px; overflow: hidden }
+.tabla th, .tabla td { padding: 8px 10px; text-align: left; border-bottom: 2px solid color-mix(in srgb, var(--borde) 20%, transparent); vertical-align: middle }
+.tabla th { font-size: 14px; background: var(--amarillo); color: var(--tinta) }
+.tabla input:not([type=checkbox]), .tabla select, .tabla textarea { width: 100%; min-height: 44px; padding: 6px 10px; border: 2px solid var(--borde); border-radius: 10px; background: var(--papel) }
+.tabla textarea { min-height: 70px }
+.tabla input[type=color] { padding: 2px; width: 54px }
+.tabla input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--azul) }
+.mini-ilus { width: 56px; height: 56px; border: 2px solid var(--tinta); border-radius: 12px; padding: 5px; overflow: hidden; position: relative; background: var(--amarillo) }
+.mini-ilus img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.iconbtn { min-width: 44px; min-height: 44px; border: 2px solid var(--borde); border-radius: 10px; background: var(--carta); color: var(--texto); font-weight: 900; cursor: pointer }
+.pendiente { position: sticky; bottom: 0; background: var(--amarillo); color: var(--tinta); border: 3px solid var(--tinta); border-radius: 16px; padding: 10px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 20px; box-shadow: 4px 4px 0 var(--tinta); font-weight: 800 }
+.bloque { margin-bottom: 30px }
+.bloque > h2 { font-size: 28px }
+.alerg { display: flex; flex-wrap: wrap; gap: 8px }
+.alerg label { display: flex; gap: 6px; align-items: center; border: 2px solid var(--borde); border-radius: 99px; padding: 4px 12px; font-weight: 700; min-height: 40px }
+.alerg input { width: 20px; height: 20px; accent-color: var(--azul) }
+.ilus-prev { width: 180px; border: 3px solid var(--tinta); border-radius: 18px; padding: 12px; background: var(--amarillo); position: relative; aspect-ratio: 1; overflow: hidden }
+.ilus-prev img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+dialog { border: 3px solid var(--tinta); border-radius: 20px; padding: 0; box-shadow: 8px 8px 0 var(--tinta); width: min(860px, calc(100% - 24px)); background: var(--papel); color: var(--texto) }
+dialog::backdrop { background: rgb(23 19 15 / .55) }
+dialog form { padding: clamp(16px, 3vw, 28px) }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; margin-bottom: 26px }
+.cifra { border: 3px solid var(--tinta); border-radius: 16px; padding: 14px 16px; box-shadow: 4px 4px 0 var(--tinta); color: var(--tinta) }
+.cifra b { display: block; font: 400 34px var(--titulo) }
+@media print {
+  .lateral, .barra, .acciones, .no-imprimir, .item:not(.imprimir) { display: none !important }
+  .panel { display: block } .item { box-shadow: none; border: 2px solid #000 }
+}
