@@ -19,7 +19,7 @@
   productos: [
     { id: 'tarta-queso', cat: 'tartas', nombre: 'Tarta de queso al horno', destacado: true,
       desc: 'Cremosa por dentro, tostada por fuera. Nuestra receta de siempre con queso fresco y un toque de limón.',
-      variantes: [{ n: '6 raciones', p: 24 }, { n: '10 raciones', p: 36 }],
+      variantes: [{ n: '6 raciones', p: 28 }, { n: '10 raciones', p: 36 }],
       alergenos: ['gluten', 'huevo', 'lácteos'], ilus: { t: 'tarta', a: '#ffe08a', b: '#f2b134', c: '#c9761d' }, activo: true },
     { id: 'tarta-tres-chocolates', cat: 'tartas', nombre: 'Tres chocolates', destacado: true,
       desc: 'Tres capas suaves: chocolate negro, con leche y blanco, sobre base de galleta.',
@@ -43,7 +43,7 @@
       alergenos: ['gluten', 'huevo', 'lácteos'], ilus: { t: 'galleta', a: '#e8c48a', b: '#7a2531', c: '#faf6ec' }, activo: true },
     { id: 'eclairs', cat: 'dulces', nombre: 'Éclairs surtidos', destacado: true,
       desc: 'Pasta choux rellena de crema pastelera de vainilla, chocolate, café y pistacho, con su glaseado brillante.',
-      variantes: [{ n: 'Caja de 4', p: 12 }, { n: 'Caja de 8', p: 22 }],
+      variantes: [{ n: 'Caja de 4', p: 14 }, { n: 'Caja de 8', p: 26 }],
       alergenos: ['gluten', 'huevo', 'lácteos', 'frutos de cáscara'], ilus: { t: 'macaron', a: '#c9d9a8', b: '#5a3020', c: '#e8c48a' }, activo: true },
     { id: 'tartaletas-frutas', cat: 'dulces', nombre: 'Tartaletas de frutas', destacado: false,
       desc: 'Masa sablée crujiente, crema pastelera y fruta fresca de temporada con un brillo de gelatina.',
@@ -51,7 +51,7 @@
       alergenos: ['gluten', 'huevo', 'lácteos'], ilus: { t: 'cupcake', a: '#7a2531', b: '#e8c48a', c: '#4d6f96' }, activo: true },
     { id: 'cupcakes-6', cat: 'dulces', nombre: 'Caja de 6 cupcakes', destacado: true,
       desc: 'Vainilla, chocolate, red velvet, limón, oreo y pistacho. Uno de cada.',
-      variantes: [{ n: 'Caja de 6', p: 15 }, { n: 'Caja de 12', p: 28 }],
+      variantes: [{ n: 'Caja de 6', p: 19 }, { n: 'Caja de 12', p: 36 }],
       alergenos: ['gluten', 'huevo', 'lácteos', 'frutos de cáscara', 'soja'], ilus: { t: 'cupcake', a: '#4d6f96', b: '#1f4d3a', c: '#7a2531' }, activo: true },
     { id: 'galletas-decoradas', cat: 'dulces', nombre: 'Galletas decoradas', destacado: false,
       desc: 'De mantequilla, decoradas a mano con glasa. Dinos la temática y la letra que quieres.',
@@ -59,11 +59,11 @@
       alergenos: ['gluten', 'huevo', 'lácteos'], ilus: { t: 'galleta', a: '#f2c27b', b: '#1f4d3a', c: '#b8913a' }, activo: true },
     { id: 'macarons-12', cat: 'dulces', nombre: 'Caja de 12 macarons', destacado: true,
       desc: 'Pistacho, frambuesa, caramelo salado, limón, chocolate y vainilla.',
-      variantes: [{ n: 'Caja de 12', p: 16 }],
+      variantes: [{ n: 'Caja de 12', p: 20 }],
       alergenos: ['huevo', 'lácteos', 'frutos de cáscara'], ilus: { t: 'macaron', a: '#4d6f96', b: '#b8913a', c: '#7a2531' }, activo: true },
     { id: 'cookies-xl', cat: 'dulces', nombre: 'Cookies XL', destacado: false,
       desc: 'Gorditas, blanditas por dentro y con trozos grandes de chocolate.',
-      variantes: [{ n: 'Pack de 4', p: 9 }, { n: 'Pack de 8', p: 17 }],
+      variantes: [{ n: 'Pack de 4', p: 14 }, { n: 'Pack de 8', p: 26 }],
       alergenos: ['gluten', 'huevo', 'lácteos', 'soja'], ilus: { t: 'galleta', a: '#d9a05b', b: '#4a2618', c: '#4a2618' }, activo: true },
     { id: 'fondant-blanco', cat: 'ingredientes', nombre: 'Fondant blanco 1 kg', destacado: false,
       desc: 'Elástico, no se agrieta y se colorea fácil. El que usamos para las tartas de pisos.',
@@ -100,7 +100,7 @@
   ],
 
   servicios: [
-    { id: 'mesa-dulce', nombre: 'Mesa dulce', desde: 180, unidad: 'evento', color: 'amarillo',
+    { id: 'mesa-dulce', nombre: 'Mesa dulce', desde: 200, unidad: 'evento', color: 'amarillo',
       texto: 'Una mesa llena de dulces a juego con tu fiesta: tarta, cupcakes, galletas, piruletas y cartelería.',
       incluye: ['Diseño a juego con la temática', 'Montaje y recogida en Granada', 'Desde 25 invitados'], activo: true },
     { id: 'cumple-infantil', nombre: 'Cumpleaños infantil', desde: 95, unidad: 'fiesta', color: 'rojo',
@@ -123,9 +123,9 @@
   tarta: {
     tamanos: [
       { id: 'mini', n: 'Mini', raciones: '6 raciones', p: 30, pisos: 1 },
-      { id: 'mediana', n: 'Mediana', raciones: '12 raciones', p: 48, pisos: 1 },
-      { id: 'grande', n: 'Grande', raciones: '20 raciones', p: 72, pisos: 2 },
-      { id: 'fiesta', n: 'Fiestón', raciones: '35 raciones', p: 125, pisos: 3 }
+      { id: 'mediana', n: 'Mediana', raciones: '12 raciones', p: 54, pisos: 1 },
+      { id: 'grande', n: 'Grande', raciones: '20 raciones', p: 95, pisos: 2 },
+      { id: 'fiesta', n: 'Fiestón', raciones: '35 raciones', p: 180, pisos: 3 }
     ],
     bizcochos: [
       { id: 'vainilla', n: 'Vainilla', p: 0, color: '#ffe8a8' },
