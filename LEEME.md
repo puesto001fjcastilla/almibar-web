@@ -66,3 +66,16 @@ Al publicarla:
 - Cambia el teléfono, el email y la dirección de ejemplo en **Ajustes**.
 - Sube fotos reales de los productos: van en la carpeta img/ con el nombre de PROMPTS-FOTOS.md, o desde el panel.
 - Activa los **Avisos por email** y pulsa «Enviarme un email de prueba».
+
+## Publicar en Render (prueba gratis)
+
+1. Entra en render.com y crea la cuenta con «Sign in with GitHub».
+2. New → Web Service → elige el repositorio `almibar-web`.
+3. Rellena: Runtime `Node`, Build Command `npm install`, Start Command `node server.js`, plan `Free`.
+4. En «Environment Variables» añade:
+   - `CLAVE_INICIAL`: la contraseña del panel que elijas tú (larga).
+   - `DETRAS_DE_PROXY`: `1`
+5. Pulsa «Deploy Web Service». A los pocos minutos tendrás una dirección tipo `https://dulce-gracia.onrender.com`.
+
+En el plan gratis la web se duerme tras 15 minutos sin visitas y, al reiniciarse, pierde los pedidos y los cambios del panel.
+Para clientes reales hay que pasar a un plan de pago y añadir un disco (Disks) montado en una carpeta, con la variable `CARPETA_DATOS` apuntando a ella.

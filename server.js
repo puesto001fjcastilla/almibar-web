@@ -39,7 +39,8 @@ let usuario = leer('usuario.json', null);
 /* ---------- Contraseña del panel ---------- */
 const hashClave = (clave, sal) => crypto.scryptSync(String(clave), sal, 64).toString('hex');
 if (!usuario) {
-  const clave = crypto.randomBytes(9).toString('base64url');
+  // En un hosting, el dueño puede elegir la contraseña inicial con la variable CLAVE_INICIAL.
+  const clave = process.env.CLAVE_INICIAL || crypto.randomBytes(9).toString('base64url');
   const sal = crypto.randomBytes(16).toString('hex');
   usuario = { sal, hash: hashClave(clave, sal), creado: new Date().toISOString() };
   guardar('usuario.json', usuario);
