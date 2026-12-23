@@ -2,7 +2,7 @@
   "name": "almibar",
   "version": "2.0.0",
   "private": true,
-  "description": "Web y tienda de Almíbar, repostería en Granada, con panel de administración.",
+  "description": "Web y tienda de Dulce Gracia, repostería en Granada, con panel de administración.",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
   "engines": { "node": ">=18" },

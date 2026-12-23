@@ -1,4 +1,4 @@
-# Prompts para las fotos de Almíbar
+# Prompts para las fotos de Dulce Gracia
 
 Copia cada prompt tal cual en tu generador de imágenes (Gemini, ChatGPT, Canva…).
 Están en inglés porque así salen mejor. Todos llevan **el mismo estilo** al final,
@@ -185,6 +185,6 @@ The interior of a small bright boutique bakery workshop: a marble worktop with a
 
 ---
 
-**Importante:** son fotos creadas con IA, no tartas reales de Almíbar. Úsalas para enseñar
+**Importante:** son fotos creadas con IA, no tartas reales de Dulce Gracia. Úsalas para enseñar
 la web y, antes de abrir la tienda, cámbialas por fotos de vuestros productos de verdad.
 Así ningún cliente compra algo que no es como en la foto.

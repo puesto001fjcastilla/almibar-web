@@ -1,4 +1,4 @@
-/* Almíbar · datos de partida de la tienda.
+/* Dulce Gracia · datos de partida de la tienda.
    Se usan la primera vez que arranca el servidor (después todo se cambia desde el panel /admin)
    y también como vista previa cuando la web se abre sin servidor.
    Los teléfonos, emails y direcciones son de ejemplo: cámbialos en el panel, en Ajustes. */
@@ -173,13 +173,13 @@
       heroTitulo: 'Repostería con acento francés e inglés',
       heroSub: 'Un obrador en Granada inspirado en las pâtisseries de París y los salones de té de Londres: tartas por encargo, macarons, scones, ingredientes y fiestas enteras. Todo hecho a mano.',
       cinta: 'Hecho a mano en Granada · Macarons · Scones con nata y mermelada · Éclairs · Tartas a medida · Meriendas a la inglesa para fiestas',
-      nosotros: 'Almíbar nace de dos maneras de entender la repostería: la francesa, precisa y elegante, de los macarons, los éclairs y la crema pastelera; y la inglesa, hogareña y generosa, de los scones, la Victoria sponge y el té de las cinco. En nuestro obrador de Granada las juntamos. Hacemos cada tarta por encargo, sin prisas y con ingredientes de verdad: mantequilla, huevos camperos y chocolate del bueno. También vendemos lo que usamos, para que hornees en casa como nosotros.'
+      nosotros: 'Dulce Gracia nace de dos maneras de entender la repostería: la francesa, precisa y elegante, de los macarons, los éclairs y la crema pastelera; y la inglesa, hogareña y generosa, de los scones, la Victoria sponge y el té de las cinco. En nuestro obrador de Granada las juntamos. Hacemos cada tarta por encargo, sin prisas y con ingredientes de verdad: mantequilla, huevos camperos y chocolate del bueno. También vendemos lo que usamos, para que hornees en casa como nosotros.'
     },
     contacto: {
-      negocio: 'Almíbar Repostería',
+      negocio: 'Dulce Gracia Repostería',
       telefono: '600 000 000',
       whatsapp: '34600000000',
-      email: 'hola@almibar.example',
+      email: 'hola@dulcegracia.example',
       direccion: 'Calle de ejemplo 12, 18001 Granada',
       horario: 'Martes a sábado · 10:00–14:00 y 17:00–20:30',
       instagram: 'https://www.instagram.com/'

@@ -1,4 +1,4 @@
-# Almíbar · web y tienda de repostería
+# Dulce Gracia · web y tienda de repostería
 
 Web en estilo pop con tienda, tarta a medida, celebraciones, cesta de pedido y panel de administración (`/admin`).
 

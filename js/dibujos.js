@@ -1,4 +1,4 @@
-/* Almíbar · dibujos en SVG con estilo pegatina (contorno negro grueso y colores planos).
+/* Dulce Gracia · dibujos en SVG con estilo pegatina (contorno negro grueso y colores planos).
    dibujo({t, a, b, c}) devuelve el SVG de un producto. tartaMedida(opciones) dibuja la tarta del configurador. */
 (function () {
   const K = '#3a322c';

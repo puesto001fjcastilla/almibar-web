@@ -1,4 +1,4 @@
-# Almíbar · web y tienda con panel
+# Dulce Gracia · web y tienda con panel
 
 Web de repostería en estilo pop, con varias páginas: inicio, tienda, ficha de producto, tarta a medida, celebraciones, nosotros, contacto, cesta, preguntas frecuentes y 4 páginas legales. Tiene un panel de administración en `/admin`.
 

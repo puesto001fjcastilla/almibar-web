@@ -1,4 +1,4 @@
-/* Almíbar · panel de administración.
+/* Dulce Gracia · panel de administración.
    Habla con el servidor por /api/admin/... Necesita sesión (contraseña). */
 {
   const $ = (s, el = document) => el.querySelector(s);
@@ -31,13 +31,13 @@
   }
   async function recargar() { const r = await fetch('/api/admin/todo', { credentials: 'same-origin' }); if (r.ok) { S = await r.json(); if (!sucio) T = clon(S.tienda); } }
   function sinServidor() {
-    app.innerHTML = `<div class="entrar"><div class="caja"><h1>Panel de Almíbar</h1>
+    app.innerHTML = `<div class="entrar"><div class="caja"><h1>Panel de Dulce Gracia</h1>
       <p>El panel necesita que la web esté funcionando en su servidor (con Node.js). Aquí se ve solo la vista previa de la tienda.</p>
       <p>Para usarlo en tu ordenador: abre una terminal en la carpeta de la web, escribe <b>npm install</b> y luego <b>npm start</b>, y entra en <b>http://localhost:4190/admin</b>. Los pasos completos están en el archivo LEEME.md.</p>
       <a class="btn" href="../index.html">Ver la tienda</a></div></div>`;
   }
   function entrar(msg) {
-    app.innerHTML = `<div class="entrar"><form class="caja" id="f"><h1>Panel de Almíbar</h1>${msg ? `<div class="aviso">${esc(msg)}</div>` : ''}
+    app.innerHTML = `<div class="entrar"><form class="caja" id="f"><h1>Panel de Dulce Gracia</h1>${msg ? `<div class="aviso">${esc(msg)}</div>` : ''}
       <div class="campo"><label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" required></div>
       <div id="estado" aria-live="polite"></div><button class="btn rojo" style="width:100%">Entrar</button>
       <p class="ayuda" style="margin-top:14px">La primera contraseña está en el archivo datos/CLAVE-INICIAL.txt del servidor. Si fallas 5 veces, el panel se bloquea 15 minutos.</p></form></div>`;
@@ -61,7 +61,7 @@
   const nuevos = (t) => S.bandeja[t].filter((x) => x.estado === 'nuevo').length;
   function pintar() {
     if (!secciones[vista]) vista = 'inicio';
-    app.innerHTML = `<div class="panel"><nav class="lateral" aria-label="Secciones"><a class="logo" href="../index.html"><i aria-hidden="true">A</i>Almíbar</a>
+    app.innerHTML = `<div class="panel"><nav class="lateral" aria-label="Secciones"><a class="logo" href="../index.html"><i aria-hidden="true">A</i>Dulce Gracia</a>
       ${SECC.map((s) => s ? `<button data-ir="${s[0]}"${vista === s[0] ? ' aria-current="page"' : ''}>${s[1]}${['pedidos', 'presupuestos', 'mensajes'].includes(s[0]) && nuevos(s[0]) ? `<b>${nuevos(s[0])}</b>` : ''}</button>` : '<div class="sep"></div>').join('')}
       <div class="sep"></div><a href="../index.html" target="_blank" rel="noopener">Ver la web ↗</a></nav><main class="contenido" id="c"></main></div>`;
     $$('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(b.dataset.ir)));
@@ -177,19 +177,19 @@
         <div class="cuerpo"><div class="grid2"><div><h3>Productos</h3><ul class="lineas-ped">${x.lineas.map((l) => `<li><b>${l.cant} × ${esc(l.nombre)}</b> — ${eur(l.total)}<br><span class="ayuda">${esc(l.detalle)}</span></li>`).join('')}</ul>
           <p>Productos ${eur(x.subtotal)} · Entrega ${eur(x.envio)} · <b>Total ${eur(x.total)}</b> (paga al ${c.entrega === 'envio' ? 'recibir' : 'recoger'})</p></div>
           <div><h3>Cliente</h3><p>${esc(c.nombre)}<br>${esc(c.telefono)}<br>${esc(c.email)}<br>${c.entrega === 'envio' ? 'Entregar en: ' + esc(c.direccion) : 'Recoge en el obrador'}<br>Pedido hecho el ${fechaHora(x.creado)}</p>
-          ${c.notas ? `<div class="aviso">Notas y alergias: ${esc(c.notas)}</div>` : ''}<div class="acciones">${contactos(c, 'Tu pedido ' + x.numero + ' en Almíbar')}</div></div></div>
+          ${c.notas ? `<div class="aviso">Notas y alergias: ${esc(c.notas)}</div>` : ''}<div class="acciones">${contactos(c, 'Tu pedido ' + x.numero + ' en Dulce Gracia')}</div></div></div>
           <p style="margin-top:14px">${sel}</p>${nota}</div></details>`;
     }
     if (tipo === 'presupuestos') {
       return `<details class="item" data-id="${x.id}"${op}><summary><span class="num">${esc(x.servicioNombre)}</span>
         <span class="quien">${esc(x.nombre)}<small>Para el ${esc(P.bonita(x.fecha))}${x.invitados ? ' · ' + x.invitados + ' invitados' : ''} · recibido ${fechaHora(x.creado)}</small></span>${pill}</summary>
         <div class="cuerpo"><p style="white-space:pre-wrap">${esc(x.mensaje || 'Sin detalles')}</p><p>${esc(x.telefono)} · ${esc(x.email)}</p>
-        <div class="acciones">${contactos(x, 'Presupuesto de ' + x.servicioNombre + ' · Almíbar')}</div><p style="margin-top:14px">${sel}</p>${nota}</div></details>`;
+        <div class="acciones">${contactos(x, 'Presupuesto de ' + x.servicioNombre + ' · Dulce Gracia')}</div><p style="margin-top:14px">${sel}</p>${nota}</div></details>`;
     }
     return `<details class="item" data-id="${x.id}"${op}><summary><span class="num">${esc(x.nombre)}</span>
       <span class="quien">${esc(String(x.mensaje).slice(0, 90))}<small>${fechaHora(x.creado)}</small></span>${pill}</summary>
       <div class="cuerpo"><p style="white-space:pre-wrap">${esc(x.mensaje)}</p><p>${esc(x.email)}${x.telefono ? ' · ' + esc(x.telefono) : ''}</p>
-      <div class="acciones">${contactos(x, 'Respuesta de Almíbar')}</div><p style="margin-top:14px">${sel}</p>${nota}</div></details>`;
+      <div class="acciones">${contactos(x, 'Respuesta de Dulce Gracia')}</div><p style="margin-top:14px">${sel}</p>${nota}</div></details>`;
   }
 
   /* ---------- Productos ---------- */
@@ -412,7 +412,7 @@
           <div class="grid2">${inp('email.usuario', 'Usuario (tu dirección de email)', 'email')}${inp('email.clave', 'Contraseña', 'password', 'En Gmail no vale tu contraseña normal: necesitas una «contraseña de aplicación».')}</div>
           ${inp('email.remitente', 'Dirección que aparece como remitente', 'email', 'Normalmente la misma que el usuario.')}
           <details class="pregunta" style="margin-top:10px"><summary>Cómo conseguir la contraseña de aplicación de Gmail</summary>
-            <p>1. Entra en tu cuenta de Google y activa la verificación en dos pasos (Seguridad → Verificación en dos pasos).<br>2. Busca «Contraseñas de aplicaciones» en la página de tu cuenta.<br>3. Crea una con el nombre «Almíbar». Google te enseña 16 letras.<br>4. Pégalas aquí en «Contraseña» y guarda. Esa contraseña solo sirve para enviar correo desde la web y puedes borrarla cuando quieras.</p></details></div>
+            <p>1. Entra en tu cuenta de Google y activa la verificación en dos pasos (Seguridad → Verificación en dos pasos).<br>2. Busca «Contraseñas de aplicaciones» en la página de tu cuenta.<br>3. Crea una con el nombre «Dulce Gracia». Google te enseña 16 letras.<br>4. Pégalas aquí en «Contraseña» y guarda. Esa contraseña solo sirve para enviar correo desde la web y puedes borrarla cuando quieras.</p></details></div>
         <div class="bloque caja"><h2>Comprobar</h2><p>Guarda primero y luego pulsa el botón: te llegará un email de prueba.</p>
           <button type="button" class="btn azul" id="probar">Enviarme un email de prueba</button>
           <p style="margin-top:16px"><b>Último envío:</b> ${u ? `${new Date(u.fecha).toLocaleString('es-ES')} · ${u.ok ? '✓ enviado' : '✗ falló'} · ${esc(u.asunto || '')}${u.error ? `<br><span class="aviso error" style="display:block;margin-top:8px">${esc(u.error)}</span>` : ''}` : 'todavía ninguno'}</p></div>`;

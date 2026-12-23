@@ -1,4 +1,4 @@
-/* Almíbar · código de la web pública.
+/* Dulce Gracia · código de la web pública.
    Cada página tiene <body data-pagina="..."> y aquí se dibuja su contenido.
    Los datos vienen del servidor (/api/catalogo). Si no hay servidor (vista previa),
    se usan los de js/datos.js y los formularios no envían nada. */
@@ -72,7 +72,7 @@
     const act = pagina === 'producto' ? 'tienda' : pagina;
     $('#cab').className = 'cabecera';
     $('#cab').innerHTML = `<div class="envoltura">
-      <a class="logo" href="index.html">Almíbar</a>
+      <a class="logo" href="index.html">Dulce Gracia</a>
       <button class="btn peq blanco abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav class="menu" id="menu" aria-label="Principal">
         ${MENU.map(([h, n, id]) => `<a href="${h}"${act === id ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
@@ -87,9 +87,9 @@
     const c = D.ajustes.contacto;
     $('#pie').className = 'pie';
     $('#pie').innerHTML = `<div class="envoltura"><div class="cols">
-      <div><a class="logo" href="index.html">Almíbar</a><p>Repostería de inspiración francesa e inglesa, hecha a mano en Granada.</p></div>
+      <div><a class="logo" href="index.html">Dulce Gracia</a><p>Repostería de inspiración francesa e inglesa, hecha a mano en Granada.</p></div>
       <div><h3>Tienda</h3>${D.categorias.map((k) => `<a href="tienda.html#${esc(k.id)}">${esc(k.nombre)}</a>`).join('')}<a href="tarta.html">Tarta a medida</a></div>
-      <div><h3>Almíbar</h3><a href="nosotros.html">Nosotros</a><a href="celebraciones.html">Celebraciones</a><a href="faq.html">Preguntas frecuentes</a><a href="contacto.html">Contacto</a></div>
+      <div><h3>Dulce Gracia</h3><a href="nosotros.html">Nosotros</a><a href="celebraciones.html">Celebraciones</a><a href="faq.html">Preguntas frecuentes</a><a href="contacto.html">Contacto</a></div>
       <div><h3>Visítanos</h3><p>${esc(c.direccion)}<br>${esc(c.horario)}<br>Tel. ${esc(c.telefono)}<br>${esc(c.email)}</p></div>
     </div><div class="bajo"><span>© ${new Date().getFullYear()} ${esc(c.negocio)} · Fotos orientativas</span>
       <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="condiciones.html">Condiciones</a> · <a href="admin/">Acceso del obrador</a></span></div></div>`;
@@ -116,7 +116,7 @@
       <div class="info"><span class="ayuda">${esc(catDe(p).nombre)}</span><h3>${esc(p.nombre)}</h3><div class="precio">${desde(p)}</div></div></a>`;
   const cabPagina = (titulo, texto, etiqueta) => `<section class="cab-pagina"><div class="envoltura">
       ${etiqueta ? `<span class="pegatina">${etiqueta}</span>` : ''}<h1>${titulo}</h1>${texto ? `<p>${texto}</p>` : ''}</div></section>`;
-  const privacidad = (id) => `<label class="casilla"><input type="checkbox" id="${id}" required> <span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que Almíbar use estos datos solo para responderme y preparar lo que pido.</span></label>
+  const privacidad = (id) => `<label class="casilla"><input type="checkbox" id="${id}" required> <span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que Dulce Gracia use estos datos solo para responderme y preparar lo que pido.</span></label>
     <div class="oculto" aria-hidden="true"><label>No rellenar <input name="web" tabindex="-1" autocomplete="off"></label></div>`;
   const cerradoAviso = () => D.ajustes.pedidosAbiertos ? '' : `<div class="aviso">${esc(D.ajustes.avisoCerrado || 'Ahora mismo no aceptamos pedidos.')}</div>`;
 
@@ -131,7 +131,7 @@
           <h1>${esc(t.heroTitulo)}</h1><p>${esc(t.heroSub)}</p>
           <div class="acciones"><a class="btn" href="tienda.html">Ver la tienda</a><a class="btn blanco" href="tarta.html">Diseña tu tarta</a></div>
           <div class="datos-portada"><div><b>Hecho a mano</b>cada día en el obrador</div><div><b>Por encargo</b>desde ${a.antelacion?.normal || 1} día antes</div><div><b>${a.envio?.activo ? 'Recogida o envío' : 'Recogida'}</b>en Granada</div></div></div>
-        ${hueco('img/portada.jpg', 'Tartas y dulces de Almíbar', 'Foto de portada', 'portada-foto')}
+        ${hueco('img/portada.jpg', 'Tartas y dulces de Dulce Gracia', 'Foto de portada', 'portada-foto')}
       </div></section>
       ${cinta(t.cinta)}
       <section class="seccion"><div class="envoltura">
@@ -165,7 +165,7 @@
 
     tienda() {
       const cats = [['todo', 'Todo']].concat(D.categorias.map((k) => [k.id, k.nombre]));
-      main.innerHTML = cabPagina('La tienda', 'Dulces para hoy, tartas por encargo y todo lo que usamos en el obrador para que hornees en casa.', 'Almíbar · Granada') +
+      main.innerHTML = cabPagina('La tienda', 'Dulces para hoy, tartas por encargo y todo lo que usamos en el obrador para que hornees en casa.', 'Dulce Gracia · Granada') +
         `<section class="seccion"><div class="envoltura">${cerradoAviso()}
         <div class="chips" role="group" aria-label="Categorías">${cats.map(([id, n]) => `<button class="chip" data-cat="${esc(id)}" aria-pressed="false">${esc(n)}</button>`).join('')}
           <input class="buscar" id="buscar" type="search" placeholder="Buscar…" aria-label="Buscar en la tienda"></div>
@@ -187,7 +187,7 @@
       const pintar = () => {
         const p = activos().find((x) => x.id === location.hash.slice(1));
         if (!p) { main.innerHTML = cabPagina('No encontramos ese producto', 'Puede que ya no esté a la venta. <a href="tienda.html">Vuelve a la tienda</a>.'); return; }
-        document.title = p.nombre + ' · Almíbar';
+        document.title = p.nombre + ' · Dulce Gracia';
         const k = catDe(p), otros = activos().filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 4);
         let cant = 1;
         main.innerHTML = `<section class="seccion"><div class="envoltura">
@@ -308,7 +308,7 @@
       main.innerHTML = cabPagina('Nosotros', 'Un obrador pequeño en Granada con ganas de que cada tarta sea la protagonista de la fiesta.', 'El obrador') +
         `<section class="seccion"><div class="envoltura doble"><div><span class="pegatina">Nuestra historia</span><h2>Cómo empezó todo</h2><p>${esc(t.nosotros)}</p>
           <a class="btn" href="tienda.html">Ver lo que hacemos</a></div>
-          ${hueco('img/nosotros.jpg', 'El obrador de Almíbar', 'Foto del obrador', 'foto-alta')}</div></section>
+          ${hueco('img/nosotros.jpg', 'El obrador de Dulce Gracia', 'Foto del obrador', 'foto-alta')}</div></section>
         <section class="seccion rojo"><div class="envoltura"><div class="cab-seccion"><div><span class="pegatina">Lo que nunca cambia</span><h2>Tres promesas</h2></div></div><div class="pasos">
           <div class="paso"><h3>Ingredientes de verdad</h3><p>Mantequilla, huevos camperos, fruta de temporada y chocolate de cobertura. Nada de mezclas en polvo.</p></div>
           <div class="paso"><h3>Por encargo</h3><p>Horneamos para tu fecha, no para el escaparate. Por eso te pedimos unos días.</p></div>

@@ -1,4 +1,4 @@
-/* Almíbar · servidor de la tienda.
+/* Dulce Gracia · servidor de la tienda.
    - Sirve la web y el panel (/admin).
    - Guarda pedidos, presupuestos y mensajes en la carpeta datos/.
    - Recalcula SIEMPRE los precios: lo que manda el navegador no se cree.
@@ -43,7 +43,7 @@ if (!usuario) {
   const sal = crypto.randomBytes(16).toString('hex');
   usuario = { sal, hash: hashClave(clave, sal), creado: new Date().toISOString() };
   guardar('usuario.json', usuario);
-  fs.writeFileSync(ruta('CLAVE-INICIAL.txt'), 'Contraseña inicial del panel de Almíbar (/admin):\n\n' + clave + '\n\nCámbiala en el panel, en «Cuenta». Al cambiarla, este archivo se borra solo.\n');
+  fs.writeFileSync(ruta('CLAVE-INICIAL.txt'), 'Contraseña inicial del panel de Dulce Gracia (/admin):\n\n' + clave + '\n\nCámbiala en el panel, en «Cuenta». Al cambiarla, este archivo se borra solo.\n');
   console.log('Contraseña inicial del panel guardada en datos/CLAVE-INICIAL.txt');
 }
 function claveOk(clave) {
@@ -100,7 +100,7 @@ async function mandar(mensaje, req) {
   const e = tienda.ajustes.email || {}, t = transporte();
   if (!t) return { ok: false, error: 'Avisos por email desactivados o sin configurar' };
   try {
-    await t.sendMail(Object.assign({ from: { name: tienda.ajustes.contacto.negocio || 'Almíbar', address: e.remitente || e.usuario } }, mensaje));
+    await t.sendMail(Object.assign({ from: { name: tienda.ajustes.contacto.negocio || 'Dulce Gracia', address: e.remitente || e.usuario } }, mensaje));
     ultimoEnvio = { fecha: ahora(), ok: true, asunto: mensaje.subject };
   } catch (err) {
     ultimoEnvio = { fecha: ahora(), ok: false, asunto: mensaje.subject, error: String(err && err.message || err).slice(0, 300) };
@@ -362,7 +362,7 @@ async function rutasPanel(req, res, url, b) {
     const e = tienda.ajustes.email || {};
     if (!nodemailer) return json(res, 400, { error: 'Falta instalar nodemailer en el servidor (npm install).' });
     if (!e.activo) return json(res, 400, { error: 'Activa los avisos por email y guarda antes de probar.' });
-    const r2 = await mandar({ to: e.destino || tienda.ajustes.contacto.email, subject: 'Prueba de avisos · Almíbar', html: plantilla('¡Los avisos funcionan!', [['Enviado', new Date().toLocaleString('es-ES')]], 'Cuando entre un pedido, presupuesto o mensaje te llegará un email como este.') }, req);
+    const r2 = await mandar({ to: e.destino || tienda.ajustes.contacto.email, subject: 'Prueba de avisos · Dulce Gracia', html: plantilla('¡Los avisos funcionan!', [['Enviado', new Date().toLocaleString('es-ES')]], 'Cuando entre un pedido, presupuesto o mensaje te llegará un email como este.') }, req);
     return json(res, r2.ok ? 200 : 400, r2.ok ? { ok: true } : { error: r2.error });
   }
   if (m === 'POST' && p === '/api/admin/clave') {
@@ -383,7 +383,7 @@ async function rutasPanel(req, res, url, b) {
       filas.push([x.numero, new Date(x.creado).toLocaleString('es-ES'), x.estado, c.nombre, c.telefono, c.email, c.entrega, c.direccion, c.fecha, c.franja,
         x.lineas.map((l) => `${l.cant} x ${l.nombre} (${l.detalle})`).join(' | '), String(x.subtotal).replace('.', ','), String(x.envio).replace('.', ','), String(x.total).replace('.', ','), c.notas, x.nota]);
     }
-    res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="pedidos-almibar.csv"', 'Cache-Control': 'no-store' });
+    res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="pedidos-dulce-gracia.csv"', 'Cache-Control': 'no-store' });
     return res.end(csv(filas));
   }
   return json(res, 404, { error: 'No existe' });
@@ -444,4 +444,4 @@ http.createServer(async (req, res) => {
     console.error(e);
     if (!res.headersSent) json(res, 500, { error: e.message === 'Demasiado grande' || e.message === 'Datos no válidos' ? e.message : 'Error del servidor' });
   }
-}).listen(PUERTO, () => console.log('Almíbar en http://localhost:' + PUERTO + '  ·  panel: http://localhost:' + PUERTO + '/admin'));
+}).listen(PUERTO, () => console.log('Dulce Gracia en http://localhost:' + PUERTO + '  ·  panel: http://localhost:' + PUERTO + '/admin'));

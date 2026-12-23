@@ -1,4 +1,4 @@
-/* Almíbar · cálculo de precios y fechas.
+/* Dulce Gracia · cálculo de precios y fechas.
    Lo usan la web (para enseñar el total) y el servidor (que vuelve a calcularlo todo:
    el precio que manda el navegador nunca se usa). */
 (function (exp) {
