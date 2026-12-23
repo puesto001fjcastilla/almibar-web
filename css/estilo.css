@@ -418,3 +418,4 @@ p { text-wrap: pretty }
 .lienzo #dib { aspect-ratio: 480 / 400; display: grid; place-items: center }
 .lienzo #dib svg { height: 100%; width: auto; max-width: 100% }
 @media (max-width: 900px) { .lienzo #dib { aspect-ratio: auto; height: 30vh } }
+@media (max-width: 900px) { .barra-tarta { display: flex } }
