@@ -34,8 +34,18 @@
 
   /* ---------- Cesta (se guarda en este navegador) ---------- */
   const CLAVE = 'almibar-cesta';
-  function leerCesta() { try { const c = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(c) ? c : []; } catch (e) { return []; } }
-  function guardarCesta(c) { try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) { } contador(); }
+  /* Si el navegador no deja guardar (por ejemplo, dentro de una vista previa), la cesta se
+     guarda en la memoria de la página: como la web no recarga al cambiar de apartado, se mantiene. */
+  let enMemoria = null;
+  function leerCesta() {
+    if (enMemoria) return JSON.parse(JSON.stringify(enMemoria));
+    try { const c = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(c) ? c : []; } catch (e) { return []; }
+  }
+  function guardarCesta(c) {
+    try { localStorage.setItem(CLAVE, JSON.stringify(c)); if (JSON.parse(localStorage.getItem(CLAVE)).length !== c.length) throw new Error(); enMemoria = null; }
+    catch (e) { enMemoria = JSON.parse(JSON.stringify(c)); }
+    contador();
+  }
   function anadir(l) {
     const c = leerCesta();
     const igual = l.k === 'p' && c.find((x) => x.k === 'p' && x.id === l.id && x.v === l.v);
