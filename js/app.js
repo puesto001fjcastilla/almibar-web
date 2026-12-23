@@ -138,7 +138,7 @@
           <p>Elige tamaño, bizcocho, relleno y color, añade un topper con su nombre y mira cómo queda antes de pedirla. El precio lo ves al momento.</p>
           <ul class="lista-check"><li>De 6 a 35 raciones, de uno a tres pisos</li><li>Con ${a.antelacion?.tarta || 4} días de antelación</li><li>Recogida en el obrador o entrega en Granada</li></ul>
           <a class="btn" href="tarta.html">Diseñar mi tarta</a></div>
-        <div class="lienzo-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 3, cobertura: '#eedfd7', bizcocho: '#e9cf9c', extras: ['topper', 'goteo'], texto: 'Lucía' })}</div>
+        <div class="lienzo-tarta" aria-hidden="true">${window.tartaMedida({ pisos: 2, escala: 1, cobertura: '#e8c4bb', extras: ['topper', 'goteo', 'figuras'], texto: 'Lucía' })}</div>
       </div></section>
       <section class="seccion"><div class="envoltura">
         <div class="cab-seccion"><div><span class="pegatina">Celebraciones</span><h2>Fiestas enteras, no solo tartas</h2></div><a class="enlace" href="celebraciones.html">Ver todas las celebraciones →</a></div>
@@ -211,37 +211,60 @@
 
     tarta() {
       const t = D.tarta;
-      const grupo = (titulo, nombre, items, tipo, extra) => `<fieldset class="opciones"><legend>${titulo}</legend>${items.map((x, i) =>
-        `<label class="opcion${x.color && nombre === 'cob' ? ' color-op' : ''}"><input type="${tipo}" name="${nombre}" value="${esc(x.id)}"${tipo === 'radio' && !i ? ' checked' : ''}>
-        <span>${x.color && nombre === 'cob' ? `<i style="background:${esc(x.color)}"></i>` : ''}${esc(x.n)}${extra(x)}</span></label>`).join('')}</fieldset>`;
-      const mas = (x) => x.p ? `<small>+${eur(x.p)}</small>` : '';
-      main.innerHTML = cabPagina('Diseña tu tarta', `Juega con las opciones y mira cómo queda. Necesitamos ${D.ajustes.antelacion?.tarta || 4} días para prepararla con calma.`, 'Tarta a medida') +
-        `<section class="seccion"><div class="envoltura">${cerradoAviso()}<div class="config">
-        <form id="f" class="caja">
-          ${grupo('1 · Tamaño', 'tam', t.tamanos, 'radio', (x) => `<small>${esc(x.raciones)} · ${eur(x.p)}</small>`)}
-          ${grupo('2 · Bizcocho', 'biz', t.bizcochos, 'radio', mas)}
-          ${grupo('3 · Relleno', 'rel', t.rellenos, 'radio', mas)}
-          ${grupo('4 · Color de la cobertura', 'cob', t.coberturas, 'radio', () => '')}
-          ${grupo('5 · Extras', 'ext', t.extras, 'checkbox', mas)}
-          <div class="campo"><label for="texto">Texto para la tarta o el topper (opcional)</label><input id="texto" maxlength="40" placeholder="Por ejemplo: ¡Felicidades, Lucía!"></div>
-          <p class="ayuda">Si quieres algo que no aparece aquí (un personaje, una foto, sin gluten…), <a href="contacto.html">escríbenos</a> y te hacemos presupuesto.</p>
+      const mas = (x) => x.p ? `+${eur(x.p)}` : 'Incluido';
+      const icono = (n, k) => `<svg viewBox="0 0 60 44" aria-hidden="true">${Array.from({ length: n }, (_, i) => {
+        const w = (n === 1 ? 30 + k * 14 : 44) * Math.pow(0.7, i), h = 12, y = 40 - (i + 1) * h - i;
+        return `<rect x="${30 - w / 2}" y="${y}" width="${w}" height="${h}" rx="2.5"/>`; }).join('')}<path d="M4 41.5h52"/></svg>`;
+      const paso = (n, titulo, nombre, cuerpo) => `<fieldset class="paso-op"><legend><span>${n}</span>${titulo}<em id="elegido-${nombre}"></em></legend>${cuerpo}</fieldset>`;
+      const radio = (nombre, x, i, dentro, cls) => `<label class="${cls}"><input type="radio" name="${nombre}" value="${esc(x.id)}"${i ? '' : ' checked'}>${dentro}</label>`;
+      main.innerHTML = cabPagina('Diseña tu tarta', `Elige cada detalle y mira cómo queda. Necesitamos ${D.ajustes.antelacion?.tarta || 4} días para prepararla con calma.`, 'Tarta a medida') +
+        `<section class="seccion"><div class="envoltura">${cerradoAviso()}<div class="estudio">
+        <div class="lienzo-col"><div class="lienzo" aria-live="polite">
+            <div id="dib"></div><p class="pie-lienzo" id="pie-lienzo"></p></div>
+          <div class="ficha-tarta">
+            <div class="por-dentro"><div id="corte"></div><div><span class="pegatina">Por dentro</span><p id="dentro"></p></div></div>
+            <div class="total-fila"><div><span class="pegatina">Total</span><div class="total" id="total"></div></div>
+              <button class="btn" id="anadir"${D.ajustes.pedidosAbiertos ? '' : ' disabled'}>Añadir a la cesta</button></div>
+            <ul class="resumen-lineas" id="res"></ul></div></div>
+        <form id="f" class="opciones-tarta">
+          ${paso('01', 'Tamaño', 'tam', `<div class="op-tamanos">${t.tamanos.map((x, i) => radio('tam', x, i,
+            `<span>${icono(x.pisos, t.tamanos.length > 1 ? i / (t.tamanos.length - 1) : 1)}<b>${esc(x.n)}</b><small>${esc(x.raciones)}</small><i>${eur(x.p)}</i></span>`, 'op-tam')).join('')}</div>`)}
+          ${paso('02', 'Bizcocho', 'biz', `<div class="op-lista">${t.bizcochos.map((x, i) => radio('biz', x, i,
+            `<span><i class="muestra" style="background:${esc(x.color)}"></i><b>${esc(x.n)}</b><small>${mas(x)}</small></span>`, 'op-muestra')).join('')}</div>`)}
+          ${paso('03', 'Relleno', 'rel', `<div class="op-lista">${t.rellenos.map((x, i) => radio('rel', x, i,
+            `<span><i class="muestra" style="background:${esc(x.color || '#f6ecd6')}"></i><b>${esc(x.n)}</b><small>${mas(x)}</small></span>`, 'op-muestra')).join('')}</div>`)}
+          ${paso('04', 'Cobertura', 'cob', `<div class="op-colores">${t.coberturas.map((x, i) => radio('cob', x, i,
+            `<span><i style="background:${esc(x.color)}"></i><b>${esc(x.n)}</b></span>`, 'op-color')).join('')}</div>`)}
+          ${paso('05', 'Detalles', 'ext', `<div class="op-extras">${t.extras.map((x) =>
+            `<label class="op-extra"><input type="checkbox" name="ext" value="${esc(x.id)}"><span><b>${esc(x.n)}</b><small>+${eur(x.p)}</small></span></label>`).join('')}</div>`)}
+          ${paso('06', 'Mensaje', 'txt', `<div class="campo"><label for="texto">Nombre o frase (opcional). Va en el topper o escrito sobre la tarta.</label><input id="texto" maxlength="16" placeholder="Por ejemplo: Lucía"></div>
+            <p class="ayuda">¿Quieres algo que no está aquí, como un personaje, una foto o sin gluten? <a href="contacto.html">Escríbenos</a> y te hacemos un presupuesto.</p>`)}
         </form>
-        <div class="vista" aria-live="polite"><div id="dib"></div><div class="total" id="total"></div><ul class="resumen-lineas" id="res"></ul>
-          <button class="btn" id="anadir"${D.ajustes.pedidosAbiertos ? '' : ' disabled'}>Añadir a la cesta</button></div>
-        </div></div></section>`;
+        </div></div></section>
+        <div class="barra-tarta"><div><small>Tu tarta</small><span class="total" id="total-m"></span></div>
+          <button class="btn" id="anadir-m"${D.ajustes.pedidosAbiertos ? '' : ' disabled'}>Añadir a la cesta</button></div>`;
       const conf = () => ({
         tam: $('input[name=tam]:checked').value, biz: $('input[name=biz]:checked').value, rel: $('input[name=rel]:checked').value,
         cob: $('input[name=cob]:checked').value, extras: $$('input[name=ext]:checked').map((x) => x.value), texto: $('#texto').value.trim()
       });
+      const nombre = (lista, id) => (lista.find((x) => x.id === id) || {}).n || '';
       const pintar = () => {
-        const l = P.linea({ k: 't', conf: conf(), cant: 1 }, D);
+        const c = conf(), l = P.linea({ k: 't', conf: c, cant: 1 }, D);
+        const tam = t.tamanos.find((x) => x.id === c.tam);
         $('#dib').innerHTML = window.tartaMedida(l.dibujo);
-        $('#total').textContent = eur(l.total);
+        $('#corte').innerHTML = window.tartaCorte(l.dibujo);
+        $('#dentro').textContent = `Bizcocho de ${nombre(t.bizcochos, c.biz).toLowerCase()} con ${nombre(t.rellenos, c.rel).toLowerCase()}.`;
+        $('#pie-lienzo').textContent = `${tam.n} · ${tam.raciones} · ${tam.pisos} ${tam.pisos === 1 ? 'piso' : 'pisos'}`;
+        $('#total').textContent = eur(l.total); $('#total-m').textContent = eur(l.total);
         $('#res').innerHTML = l.detalle.split(', ').map((s) => `<li>${esc(s)}</li>`).join('');
+        $('#elegido-tam').textContent = tam.n; $('#elegido-biz').textContent = nombre(t.bizcochos, c.biz);
+        $('#elegido-rel').textContent = nombre(t.rellenos, c.rel); $('#elegido-cob').textContent = nombre(t.coberturas, c.cob);
+        $('#elegido-ext').textContent = c.extras.length ? c.extras.length + (c.extras.length === 1 ? ' elegido' : ' elegidos') : '';
       };
       $('#f').addEventListener('input', pintar);
       $('#f').addEventListener('submit', (e) => e.preventDefault());
       $('#anadir').addEventListener('click', () => anadir({ k: 't', conf: conf(), cant: 1 }));
+      $('#anadir-m').addEventListener('click', () => anadir({ k: 't', conf: conf(), cant: 1 }));
       pintar();
     },
 

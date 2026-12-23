@@ -190,7 +190,7 @@ const validar = {
       if (!SLUG.test(x.id)) throw new Error('Código no válido: ' + x.id);
       return { id: x.id, n: txt(x.n, 40), raciones: txt(x.raciones, 40), p: num(x.p, 0, 10000), pisos: Math.max(1, Math.min(3, parseInt(x.pisos, 10) || 1)) };
     }), 'tamaños');
-    const t = { tamanos, bizcochos: op(v.bizcochos, true), rellenos: op(v.rellenos, false), coberturas: op(v.coberturas, true, false), extras: op(v.extras, false) };
+    const t = { tamanos, bizcochos: op(v.bizcochos, true), rellenos: op(v.rellenos, true), coberturas: op(v.coberturas, true, false), extras: op(v.extras, false) };
     for (const k of ['tamanos', 'bizcochos', 'rellenos', 'coberturas']) if (!t[k].length) throw new Error('La tarta a medida necesita al menos una opción de cada tipo');
     return t;
   },

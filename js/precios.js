@@ -32,7 +32,7 @@
       return {
         k: 't', conf: { tam: tam.id, biz: biz.id, rel: rel.id, cob: cob.id, extras: extras.map((x) => x.id), texto },
         cant, nombre: 'Tarta a medida', detalle, unit, total: r2(unit * cant),
-        dibujo: { pisos: tam.pisos, cobertura: cob.color, bizcocho: biz.color, extras: extras.map((x) => x.id), texto }
+        dibujo: { pisos: tam.pisos, escala: t.tamanos.length > 1 ? t.tamanos.indexOf(tam) / (t.tamanos.length - 1) : 1, cobertura: cob.color, bizcocho: biz.color, relleno: rel.color, extras: extras.map((x) => x.id), texto }
       };
     }
     return null;

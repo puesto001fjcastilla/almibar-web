@@ -363,7 +363,7 @@
       const n = () => ({ id: '', n: '', p: 0 });
       editor($('#e1'), t.tamanos, [{ k: 'n', l: 'Nombre' }, { k: 'raciones', l: 'Raciones' }, { k: 'p', l: 'Precio (€)', t: 'num' }, { k: 'pisos', l: 'Pisos del dibujo', t: 'sel', o: [[1, '1'], [2, '2'], [3, '3']] }], 'tarta', () => ({ id: '', n: '', raciones: '', p: 0, pisos: 1 }));
       editor($('#e2'), t.bizcochos, [{ k: 'n', l: 'Nombre' }, { k: 'p', l: 'Suplemento (€)', t: 'num' }, { k: 'color', l: 'Color', t: 'color' }], 'tarta', () => ({ id: '', n: '', p: 0, color: '#ffe8a8' }));
-      editor($('#e3'), t.rellenos, [{ k: 'n', l: 'Nombre' }, { k: 'p', l: 'Suplemento (€)', t: 'num' }], 'tarta', n);
+      editor($('#e3'), t.rellenos, [{ k: 'n', l: 'Nombre' }, { k: 'p', l: 'Suplemento (€)', t: 'num' }, { k: 'color', l: 'Color', t: 'color' }], 'tarta', () => ({ id: '', n: '', p: 0, color: '#f6ecd6' }));
       editor($('#e4'), t.coberturas, [{ k: 'n', l: 'Nombre' }, { k: 'color', l: 'Color', t: 'color' }], 'tarta', () => ({ id: '', n: '', color: '#ffffff' }));
       editor($('#e5'), t.extras, [{ k: 'n', l: 'Nombre' }, { k: 'p', l: 'Precio (€)', t: 'num' }], 'tarta', n);
       $('#e1').addEventListener('change', (e) => { if (e.target.dataset.k === 'pisos') { t.tamanos[+e.target.dataset.i].pisos = +e.target.value; marcar('tarta'); } });

@@ -136,28 +136,28 @@
       { id: 'earl-grey', n: 'Té Earl Grey', p: 4, color: '#d9c7a4' }
     ],
     rellenos: [
-      { id: 'mantequilla', n: 'Crema de mantequilla', p: 0 },
-      { id: 'choco-belga', n: 'Chocolate belga', p: 3 },
-      { id: 'frutos-rojos', n: 'Frutos rojos', p: 3 },
-      { id: 'pastelera', n: 'Crema pastelera', p: 3 },
-      { id: 'praline', n: 'Praliné de avellana', p: 3 },
-      { id: 'lemon-curd', n: 'Crema de limón', p: 3 }
+      { id: 'mantequilla', n: 'Crema de mantequilla', p: 0, color: '#f6ecd6' },
+      { id: 'choco-belga', n: 'Chocolate belga', p: 3, color: '#5b3a2c' },
+      { id: 'frutos-rojos', n: 'Frutos rojos', p: 3, color: '#b8424f' },
+      { id: 'pastelera', n: 'Crema pastelera', p: 3, color: '#f3d98e' },
+      { id: 'praline', n: 'Praliné de avellana', p: 3, color: '#a7744a' },
+      { id: 'lemon-curd', n: 'Crema de limón', p: 3, color: '#f2dc6b' }
     ],
     coberturas: [
-      { id: 'blanco', n: 'Blanco nata', color: '#ffffff' },
-      { id: 'pistacho', n: 'Verde pistacho', color: '#c9d9a8' },
-      { id: 'verde', n: 'Verde inglés', color: '#1f4d3a' },
-      { id: 'wedgwood', n: 'Azul Wedgwood', color: '#4d6f96' },
-      { id: 'burdeos', n: 'Burdeos', color: '#7a2531' },
-      { id: 'dorado', n: 'Dorado', color: '#b8913a' },
-      { id: 'chocolate', n: 'Chocolate', color: '#5a3020' }
+      { id: 'blanco', n: 'Blanco nata', color: '#f7f1e6' },
+      { id: 'rosa', n: 'Rosa empolvado', color: '#e8c4bb' },
+      { id: 'pistacho', n: 'Pistacho', color: '#cdd6b0' },
+      { id: 'salvia', n: 'Salvia', color: '#a8b59c' },
+      { id: 'porcelana', n: 'Azul porcelana', color: '#b7c5d3' },
+      { id: 'caramelo', n: 'Caramelo', color: '#c99668' },
+      { id: 'chocolate', n: 'Chocolate', color: '#5b3a2c' }
     ],
     extras: [
       { id: 'topper', n: 'Topper con nombre', p: 8 },
-      { id: 'figuras', n: 'Figuras de fondant', p: 15 },
+      { id: 'figuras', n: 'Flores y perlas de fondant', p: 15 },
       { id: 'sprinkles', n: 'Lluvia de sprinkles', p: 3 },
       { id: 'goteo', n: 'Goteo de chocolate', p: 5 },
-      { id: 'velas', n: 'Velas de número', p: 3 }
+      { id: 'velas', n: 'Velas', p: 3 }
     ]
   },
 
