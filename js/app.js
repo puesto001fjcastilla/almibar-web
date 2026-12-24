@@ -72,7 +72,7 @@
     const act = pagina === 'producto' ? 'tienda' : pagina;
     $('#cab').className = 'cabecera';
     $('#cab').innerHTML = `<div class="envoltura">
-      <a class="logo" href="index.html">Dulce Gracia</a>
+      <a class="logo" href="index.html"><img src="img/icono.svg" alt="" width="42" height="42">Dulce Gracia</a>
       <button class="btn peq blanco abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav class="menu" id="menu" aria-label="Principal">
         ${MENU.map(([h, n, id]) => `<a href="${h}"${act === id ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
@@ -87,7 +87,7 @@
     const c = D.ajustes.contacto;
     $('#pie').className = 'pie';
     $('#pie').innerHTML = `<div class="envoltura"><div class="cols">
-      <div><a class="logo" href="index.html">Dulce Gracia</a><p>Repostería de inspiración francesa e inglesa, hecha a mano en Granada.</p></div>
+      <div><a class="logo logo-pie" href="index.html"><img src="img/logo-dg.svg" alt="Dulce Gracia · Granada" width="128" height="128"></a><p>Repostería de inspiración francesa e inglesa, hecha a mano en Granada.</p></div>
       <div><h3>Tienda</h3>${D.categorias.map((k) => `<a href="tienda.html#${esc(k.id)}">${esc(k.nombre)}</a>`).join('')}<a href="tarta.html">Tarta a medida</a></div>
       <div><h3>Dulce Gracia</h3><a href="nosotros.html">Nosotros</a><a href="celebraciones.html">Celebraciones</a><a href="faq.html">Preguntas frecuentes</a><a href="contacto.html">Contacto</a></div>
       <div><h3>Visítanos</h3><p>${esc(c.direccion)}<br>${esc(c.horario)}<br>Tel. ${esc(c.telefono)}<br>${esc(c.email)}</p></div>

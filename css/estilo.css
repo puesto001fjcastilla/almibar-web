@@ -419,3 +419,9 @@ p { text-wrap: pretty }
 .lienzo #dib svg { height: 100%; width: auto; max-width: 100% }
 @media (max-width: 900px) { .lienzo #dib { aspect-ratio: auto; height: 30vh } }
 @media (max-width: 900px) { .barra-tarta { display: flex } }
+
+/* Logo: emblema DG */
+.logo { display: inline-flex; align-items: center; gap: 12px }
+.logo img { width: 42px; height: 42px; flex: none }
+.logo-pie img { width: 128px; height: 128px }
+@media (max-width: 860px) { .logo img { width: 36px; height: 36px } .logo { gap: 10px; font-size: 24px } }
